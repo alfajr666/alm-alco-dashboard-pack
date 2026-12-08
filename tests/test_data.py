@@ -60,9 +60,9 @@ def test_decision_refs_resolve_and_match_values(summaries):
 
 def test_decision_costs_equal_upstream_story_numbers(summaries):
     res = {d["id"]: d for d in decisions.resolve_decisions(data.load_decisions(), summaries)}
-    assert res["D3"]["cost"][0]["display"] == "IDR 645 bn per year"
-    assert res["D4"]["cost"][0]["display"] == "IDR 98 bn per year"
-    assert res["D5"]["cost"][0]["display"] == "IDR 743 bn per year"
+    assert res["D3"]["cost"][0]["display"] == "IDR 480 bn per year"
+    assert res["D4"]["cost"][0]["display"] == "IDR 79 bn per year"
+    assert res["D5"]["cost"][0]["display"] == "IDR 559 bn per year"
     assert res["D9"]["cost"][0]["display"] == "IDR 35,759 bn"
 
 

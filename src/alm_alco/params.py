@@ -37,7 +37,10 @@ CALIBRATION = {
     "liq": {"bank": "Mandiri bank-only", "as_of": "2026-09-30"},
     "mandiri": {"bank": "Mandiri bank-only", "as_of": "2026-09-30"},
     "case": {
-        "bank": ("Bank Nusantara Sejahtera (fictional): scaled-down BCA book in the P2 engine"),
+        "bank": (
+            "Bank Nusantara Sejahtera (fictional): scaled-down BCA book in the P2 engine; "
+            "fixed-loan share BRI 2026-09-30; hike = BI 2022-23 cycle"
+        ),
         "as_of": "2026-09-30",
     },
 }
@@ -48,6 +51,6 @@ IDR_MN_PER_BN = 1000.0
 BANNER = (
     "Illustrative scenario. Bank Nusantara Sejahtera is a composite fictional bank. Its metrics "
     "come from three separately calibrated engines (FTP: market data and Mandiri/BCA-scale "
-    "proxies; IRRBB: BCA; liquidity: Mandiri bank-only). They are not one bank's real figures. "
-    "The bank, its committee and its characters are fictional."
+    "proxies; IRRBB: BCA, with BRI's fixed-loan share; liquidity: Mandiri bank-only). They are "
+    "not one bank's real figures. The bank, its committee and its characters are fictional."
 )

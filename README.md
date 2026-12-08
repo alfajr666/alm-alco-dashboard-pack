@@ -7,7 +7,7 @@ Project 4 of the ALM and treasury portfolio. Turns the outputs of three upstream
 
 Requires Python 3.12 or newer (the pinned numpy 2.5.3 and scipy 1.18.1 need it).
 
-**Read this first.** The three upstream engines are calibrated to different banks (FTP: no single bank; IRRBB: BCA; liquidity: Mandiri bank-only). The pack shows the calibration bank and as-of date on every KPI and does not present them as one bank's figures. "Bank Nusantara Sejahtera" is a composite fictional bank. Regulatory limits are cited; every other limit is an **illustrative internal limit**. See `docs/DATA_GAPS.md`.
+**Read this first.** The three upstream engines are calibrated to different banks (FTP: no single bank; IRRBB: BCA; liquidity: Mandiri bank-only). The pack shows the calibration bank and as-of date on every KPI and does not present them as one bank's figures. "Bank Nusantara Sejahtera" is a composite fictional bank. Every limit is a published one (POJK, SEOJK, PADG) and is cited; indicators with no published limit are shown as monitored, without a status colour. See `docs/DATA_GAPS.md`.
 
 ## Layout
 
@@ -16,7 +16,7 @@ Requires Python 3.12 or newer (the pinned numpy 2.5.3 and scipy 1.18.1 need it).
 | `src/alm_alco/` | `attribution.py` rate/volume/mix and NIM bridge; `kpis.py` KPI table and RAG; `decisions.py`; `pack.py` + `templates/` HTML and memo; `plots.py`; `pipeline.py`; `data.py`; `schemas.py`; `params.py` |
 | `data/raw/upstream/` | the three upstream `summary.json` files, vendored unchanged |
 | `data/raw/` | sourced Mandiri and BCA figures; `SOURCES.md` |
-| `data/processed/` | limits (regulatory and illustrative), decisions, attribution inputs |
+| `data/processed/` | regulatory limits, decision wording, attribution inputs |
 | `notebooks/alco_pack_generator.ipynb` | executed walkthrough |
 | `outputs/` | `alco_pack.html`, `alco_memo.md`, `summary.json`, `figures/` |
 | `docs/` | `METHODOLOGY.md`, `DATA_GAPS.md`, `DECISIONS.md`, `post1_technical.md`, `post2_executive.md` |

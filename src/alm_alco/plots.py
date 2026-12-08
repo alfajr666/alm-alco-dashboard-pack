@@ -120,7 +120,7 @@ def fig_eve_scenarios(irrbb: dict, outlier: float) -> go.Figure:
 
 
 def fig_case_eve(irrbb: dict, outlier: float) -> go.Figure:
-    c = irrbb["case_40bps"]
+    c = irrbb["case_study"]
     keys = [
         ("before", "Before"),
         ("after_irs", f"After {c['irs_choice']['tenor_years']:.0f}Y swap"),

@@ -22,28 +22,28 @@
   owner: "Head of Treasury"
   area: IRRBB
   cost:
-    - {label: "Annual carry", ref: "irrbb:case_40bps/irs_choice/carry_cost_idr_bn_per_year", fmt: "idr_bn_pa"}
+    - {label: "Annual carry", ref: "irrbb:case_study/irs_choice/carry_cost_idr_bn_per_year", fmt: "idr_bn_pa"}
   kpi_impact:
-    - {label: "Worst dEVE, % of Tier 1: before", ref: "irrbb:case_40bps/before/worst_loss_pct_tier1", fmt: "pct"}
-    - {label: "Worst dEVE, % of Tier 1: after swap", ref: "irrbb:case_40bps/after_irs/worst_loss_pct_tier1", fmt: "pct"}
+    - {label: "Worst dEVE, % of Tier 1: before", ref: "irrbb:case_study/before/worst_loss_pct_tier1", fmt: "pct"}
+    - {label: "Worst dEVE, % of Tier 1: after swap", ref: "irrbb:case_study/after_irs/worst_loss_pct_tier1", fmt: "pct"}
 - id: D4
   title: "Convert part of the fixed-rate loan book to floating"
   owner: "Head of Corporate Banking"
   area: IRRBB
   cost:
-    - {label: "Annual concession on converted notional", ref: "irrbb:case_40bps/conversion/concession_cost_idr_bn_per_year", fmt: "idr_bn_pa"}
+    - {label: "Annual concession on converted notional", ref: "irrbb:case_study/conversion/concession_cost_idr_bn_per_year", fmt: "idr_bn_pa"}
   kpi_impact:
-    - {label: "NIM change in the hike scenario: before", ref: "irrbb:case_40bps/before/nim_change_bps", fmt: "bps"}
-    - {label: "NIM change in the hike scenario: after swap and conversion", ref: "irrbb:case_40bps/after_both/nim_change_bps", fmt: "bps"}
+    - {label: "NIM change in the hike scenario: before", ref: "irrbb:case_study/before/nim_change_bps", fmt: "bps"}
+    - {label: "NIM change in the hike scenario: after swap and conversion", ref: "irrbb:case_study/after_both/nim_change_bps", fmt: "bps"}
 - id: D5
   title: "Approve the combined hedge and concession premium"
   owner: "CFO"
   area: IRRBB
   cost:
-    - {label: "Combined annual cost, before tax", ref: "irrbb:case_40bps/hedge_cost_total_idr_bn_per_year", fmt: "idr_bn_pa"}
+    - {label: "Combined annual cost, before tax", ref: "irrbb:case_study/hedge_cost_total_idr_bn_per_year", fmt: "idr_bn_pa"}
   kpi_impact:
-    - {label: "twelve-month NII loss in the hike scenario: before", ref: "irrbb:case_40bps/before/nii_hike_idr_bn", fmt: "idr_bn"}
-    - {label: "twelve-month NII loss in the hike scenario: after both", ref: "irrbb:case_40bps/after_both/nii_hike_idr_bn", fmt: "idr_bn"}
+    - {label: "twelve-month NII loss in the hike scenario: before", ref: "irrbb:case_study/before/nii_hike_idr_bn", fmt: "idr_bn"}
+    - {label: "twelve-month NII loss in the hike scenario: after both", ref: "irrbb:case_study/after_both/nii_hike_idr_bn", fmt: "idr_bn"}
 - id: D6
   title: "Pre-arrange and test the SBN term-repo line"
   owner: "Head of Treasury"

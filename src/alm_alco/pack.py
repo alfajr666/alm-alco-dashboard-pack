@@ -88,10 +88,10 @@ def build_context(
     ]
     irrbb, liq, ftp = summaries["irrbb"], summaries["liq"], summaries["ftp"]
     K = {k["id"]: k for k in all_k}
-    case = irrbb["case_40bps"]
+    case = irrbb["case_study"]
     cs = ftp["case_study"]
     ewc = irrbb["delta_eve_worst"]
-    package = get_path(summaries, "irrbb:case_40bps/hedge_cost_total_idr_bn_per_year")
+    package = get_path(summaries, "irrbb:case_study/hedge_cost_total_idr_bn_per_year")
     ctx = {
         "banner": params.BANNER,
         "as_of": params.AS_OF,

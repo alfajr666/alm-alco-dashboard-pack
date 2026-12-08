@@ -110,7 +110,7 @@ The NIM bridge runs from 459.0 bp to 421.0 bp. Asset yield contributed -54.4 bp 
 
 The HTML pack is one file. Styles are inline, Plotly.js is embedded once in the head, and tables carry every number that appears on a chart. A test asserts that the rendered file has no external script, stylesheet, image or import and that Plotly appears exactly once, so the pack opens offline.
 
-The sections are a one-page summary, the KPI dashboard, the NIM bridge and attribution, IRRBB, liquidity, FTP, decisions requested, and provenance. Each decision has an owner (a fictional role), a cost and a KPI impact. The figures are resolved at run time from paths into the upstream summaries, in the form `irrbb:case_40bps/irs_choice/carry_cost_idr_bn_per_year`. A decision whose cost the upstream engine does not price, such as the funding premium on a time-deposit drive, says "not priced by the upstream engine" instead of carrying a guess.
+The sections are a one-page summary, the KPI dashboard, the NIM bridge and attribution, IRRBB, liquidity, FTP, decisions requested, and provenance. Each decision has an owner (a fictional role), a cost and a KPI impact. The figures are resolved at run time from paths into the upstream summaries, in the form `irrbb:case_study/irs_choice/carry_cost_idr_bn_per_year`. A decision whose cost the upstream engine does not price, such as the funding premium on a time-deposit drive, says "not priced by the upstream engine" instead of carrying a guess.
 
 ## Tests
 

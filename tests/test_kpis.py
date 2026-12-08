@@ -60,7 +60,7 @@ def test_expected_status_per_kpi(kpi_rows):
     assert st["ldr"] == st["nii_worst"] == st["ftp_corp_margin"] == kpis.INFO
     assert st["stress_lcr_post"] == kpis.RED  # below the 100% minimum
     assert st["stress_residual"] == kpis.RED
-    assert st["case_eve_before"] == kpis.RED and st["case_eve_after"] == kpis.GREEN
+    assert st["case_eve_before"] == st["case_eve_after"] == kpis.GREEN  # 13.23% is inside 15%
     assert set(st.values()) <= {kpis.RED, kpis.GREEN, kpis.INFO}  # no invented bands
 
 
@@ -69,7 +69,7 @@ def test_story_numbers_match_upstream_posts(kpi_rows):
     assert d["lcr"] == "125.77%" and d["nsfr"] == "108.82%"
     assert d["stress_lcr_post"] == "91.43%" and d["stress_lcr_pre"] == "83.94%"
     assert d["stress_residual"] == "IDR 35,759.2 bn"
-    assert d["case_eve_before"] == "17.15%" and d["case_nim_before"] == "-40.0 bp"
+    assert d["case_eve_before"] == "13.23%" and d["case_nim_before"] == "-33.5 bp"
 
 
 def test_regulatory_limits_cited(limits):

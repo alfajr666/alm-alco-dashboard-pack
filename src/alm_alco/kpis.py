@@ -243,7 +243,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
             "after_both",
         ),
     ):
-        p = f"case_40bps/{stage}/worst_loss_pct_tier1"
+        p = f"case_study/{stage}/worst_loss_pct_tier1"
         v = up("irrbb", p)
         add(
             id=kid,
@@ -270,7 +270,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
             "after_both",
         ),
     ):
-        p = f"case_40bps/{stage}/nim_change_bps"
+        p = f"case_study/{stage}/nim_change_bps"
         add(
             id=kid,
             group="Stress and what-if",

@@ -10,8 +10,8 @@ Three vendored upstream `summary.json` files (SOURCES U1-U3), validated on load 
 |---|---|---|---|
 | LDR, NIM, interest income/expense | this repo (Mandiri publication) | Mandiri bank-only | 2026-09-30 |
 | LCR, NSFR, stress scenarios, CFP actions | alm-basel3-liquidity-engine | Mandiri bank-only | 2026-09-30 |
-| dEVE, dNII, case bank | alm-irrbb-repricing-engine | BCA consolidated (IRRBB table 2026-06-30, book and Tier 1 2026-09-30); case bank is a scaled-down fictional version | 2026-09-30 |
-| FTP margins | alm-yield-curve-ftp | none; SBN curve 2026-11-30, Mandiri/BCA-scale proxies, illustrative term liquidity premium | 2026-11-30 |
+| dEVE, dNII, case bank | alm-irrbb-repricing-engine | BCA consolidated (IRRBB table 2026-06-30, book and Tier 1 2026-09-30); case bank is a scaled-down fictional version with BRI's fixed-loan share (2026-09-30) and a 225 bp hike (BI 2022-23 cycle) | 2026-09-30 |
+| FTP margins | alm-yield-curve-ftp | none; SBN curve 2026-11-30, Mandiri/BCA-scale proxies, term liquidity premium = PHEI AAA spread over IGS | 2026-11-30 |
 
 ## 3. Limits
 
