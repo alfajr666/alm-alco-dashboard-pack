@@ -1,5 +1,5 @@
 """Constants and file locations. Regulatory limits live in data/processed/regulatory_limits.yaml
-with citations; illustrative internal limits in illustrative_internal_limits.yaml."""
+with citations; no invented internal limits."""
 
 from pathlib import Path
 
@@ -26,7 +26,7 @@ CALIBRATION = {
     "ftp": {
         "bank": (
             "No single bank: SBN curve 2026-11-30; "
-            "Mandiri/BCA-scale proxies (secondary); TLP illustrative"
+            "Mandiri/BCA-scale proxies (secondary); TLP = PHEI AAA spread"
         ),
         "as_of": "2026-11-30",
     },

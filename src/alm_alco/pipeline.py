@@ -37,11 +37,12 @@ def run(convention: str = "separate", outputs: Path = params.OUTPUTS, write: boo
         (params.PROCESSED / "attribution_inputs.json").write_text(
             json.dumps(inputs.model_dump(), indent=2) + "\n"
         )
-    reg, ill = data.load_limits()
+    reg = data.load_limits()
+    rim = data.load_rim()
     bca_base = data.load_bca_nii_base()
     att = attribution.decompose_nii(inputs, convention)
     bridge = attribution.nim_bridge(att)
-    kp = kpis.build_kpis(summaries, inputs, reg, ill, bca_base)
+    kp = kpis.build_kpis(summaries, inputs, reg, bca_base, rim)
     realised = kpis.realised_kpis(att, bridge, inputs)
     dec = decisions.resolve_decisions(data.load_decisions(), summaries)
     gaps = DATA_GAPS + [
@@ -49,7 +50,7 @@ def run(convention: str = "separate", outputs: Path = params.OUTPUTS, write: boo
     ]
     generated_at = pack.now_iso()
     ctx = pack.build_context(
-        summaries, att, bridge, kp, realised, dec, reg, ill, inputs, gaps, generated_at
+        summaries, att, bridge, kp, realised, dec, reg, inputs, gaps, generated_at
     )
     figs = pack.build_figures(summaries, att, bridge, reg)
     html = pack.render_html(ctx, figs)
@@ -94,7 +95,6 @@ def run(convention: str = "separate", outputs: Path = params.OUTPUTS, write: boo
         "decisions": dec,
         "limits": {
             "regulatory": {k: v.model_dump() for k, v in reg.items()},
-            "illustrative_internal_limit": ill,
         },
     }
     if write:

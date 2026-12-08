@@ -63,7 +63,7 @@ def test_decision_costs_equal_upstream_story_numbers(summaries):
     assert res["D3"]["cost"][0]["display"] == "IDR 645 bn per year"
     assert res["D4"]["cost"][0]["display"] == "IDR 98 bn per year"
     assert res["D5"]["cost"][0]["display"] == "IDR 743 bn per year"
-    assert res["D9"]["cost"][0]["display"] == "IDR 1,823 bn"
+    assert res["D9"]["cost"][0]["display"] == "IDR 35,759 bn"
 
 
 def test_decisions_yaml_has_no_typed_figures():

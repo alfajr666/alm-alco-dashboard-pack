@@ -38,7 +38,8 @@ def test_limits_cited_in_pack(result):
     h = result["_html"]
     for token in ("POJK 42/POJK.03/2015", "POJK 50/POJK.03/2017", "SEOJK 12/SEOJK.03/2018"):
         assert token in h
-    assert "illustrative internal limit" in h
+    assert "PADG No. 23 Tahun 2025" in h
+    assert "illustrative internal limit" not in h
 
 
 def test_templates_contain_no_typed_numbers():

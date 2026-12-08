@@ -53,10 +53,14 @@ def load_attribution_inputs(path: Path | None = None) -> AttributionInputs:
     return AttributionInputs(**json.loads(p.read_text()))
 
 
-def load_limits(processed: Path = params.PROCESSED) -> tuple[dict[str, Limit], dict[str, float]]:
+def load_limits(processed: Path = params.PROCESSED) -> dict[str, Limit]:
+    """Regulatory limits only; every one carries its citation."""
     reg = yaml.safe_load((processed / "regulatory_limits.yaml").read_text())
-    ill = yaml.safe_load((processed / "illustrative_internal_limits.yaml").read_text())
-    return {k: Limit(**v) for k, v in reg.items()}, {k: float(v) for k, v in ill.items()}
+    return {k: Limit(**v) for k, v in reg.items()}
+
+
+def load_rim(path: Path | None = None) -> dict:
+    return json.loads((path or params.RAW / "mandiri_rim_2026q3_bank_only.json").read_text())
 
 
 def load_decisions(processed: Path = params.PROCESSED) -> list[dict]:

@@ -7,7 +7,8 @@ from . import params
 from .data import get_path
 
 RED, AMBER, GREEN, INFO = "RED", "AMBER", "GREEN", "INFO"
-REG, ILL = "regulatory", "illustrative internal limit"
+REG = "regulatory"
+NO_LIMIT = "No published limit (monitored)"
 
 
 def rag_min(value: float, red_below: float, amber_below: float | None) -> str:
@@ -46,7 +47,7 @@ def _kpi(**kw) -> dict:
     return kw
 
 
-def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict) -> list[dict]:
+def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict) -> list[dict]:
     cal = params.CALIBRATION
     kp: list[dict] = []
 
@@ -64,17 +65,36 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
         label="Loan-to-deposit ratio (LDR)",
         unit="pct",
         value=ldr,
-        status=rag_max(ldr, ill["ldr_max_red_dec"], ill["ldr_max_amber_dec"]),
+        status=INFO,
         limit_text=(
-            f"Max {ill['ldr_max_red_dec']:.0%} red, above {ill['ldr_max_amber_dec']:.0%} amber "
-            "(illustrative internal limit; no regulatory LDR minimum or maximum is applied here)"
+            "No regulatory LDR limit; Bank Indonesia sets its target band on the RIM (next row)"
         ),
-        limit_type=ILL,
+        limit_type=None,
         calibration_bank=cal["mandiri"]["bank"],
         as_of=att_inputs.p1.as_of,
         source="data/raw/mandiri_9m_bank_only_2026q3.json (SOURCES M3)",
         source_ref=None,
         derived_formula="ldr_pct / 100",
+    )
+    rim_v = rim["rim_pct"] / 100.0
+    lo, hi = reg["rim_lower"], reg["rim_upper"]
+    add(
+        id="rim",
+        group="Base position",
+        label="Macroprudential Intermediation Ratio (RIM)",
+        unit="pct",
+        value=rim_v,
+        status=GREEN if lo.value_dec <= rim_v <= hi.value_dec else RED,
+        limit_text=(
+            f"BI target {lo.value_dec:.0%} to {hi.value_dec:.0%} ({lo.citation}); "
+            "outside the band means a RIM reserve requirement"
+        ),
+        limit_type=REG,
+        calibration_bank=cal["mandiri"]["bank"],
+        as_of=rim["as_of"],
+        source="data/raw/mandiri_rim_2026q3_bank_only.json (SOURCES M5)",
+        source_ref=None,
+        derived_formula="rim_pct / 100",
     )
     lcr = up("liq", "lcr/lcr")
     add(
@@ -83,11 +103,8 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
         label="Liquidity Coverage Ratio (LCR)",
         unit="pct",
         value=lcr,
-        status=rag_min(lcr, reg["lcr_min"].value_dec, ill["lcr_amber_below_dec"]),
-        limit_text=(
-            f"Min {reg['lcr_min'].value_dec:.0%} ({reg['lcr_min'].citation}); amber below "
-            f"{ill['lcr_amber_below_dec']:.0%} (illustrative internal limit)"
-        ),
+        status=rag_min(lcr, reg["lcr_min"].value_dec, None),
+        limit_text=f"Min {reg['lcr_min'].value_dec:.0%} ({reg['lcr_min'].citation})",
         limit_type=REG,
         calibration_bank=cal["liq"]["bank"],
         as_of=cal["liq"]["as_of"],
@@ -101,11 +118,8 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
         label="Net Stable Funding Ratio (NSFR)",
         unit="pct",
         value=nsfr,
-        status=rag_min(nsfr, reg["nsfr_min"].value_dec, ill["nsfr_amber_below_dec"]),
-        limit_text=(
-            f"Min {reg['nsfr_min'].value_dec:.0%} ({reg['nsfr_min'].citation}); amber below "
-            f"{ill['nsfr_amber_below_dec']:.0%} (illustrative internal limit)"
-        ),
+        status=rag_min(nsfr, reg["nsfr_min"].value_dec, None),
+        limit_text=f"Min {reg['nsfr_min'].value_dec:.0%} ({reg['nsfr_min'].citation})",
         limit_type=REG,
         calibration_bank=cal["liq"]["bank"],
         as_of=cal["liq"]["as_of"],
@@ -119,13 +133,10 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
         label="Worst dEVE / Tier 1 (six scenarios, loss-positive)",
         unit="pct",
         value=eve,
-        status=rag_max(
-            eve, reg["eve_outlier_pct_tier1"].value_dec, ill["eve_amber_above_pct_tier1_dec"]
-        ),
+        status=rag_max(eve, reg["eve_outlier_pct_tier1"].value_dec, None),
         limit_text=(
             f"Outlier above {reg['eve_outlier_pct_tier1'].value_dec:.0%} of Tier 1 "
-            f"({reg['eve_outlier_pct_tier1'].citation}); amber above "
-            f"{ill['eve_amber_above_pct_tier1_dec']:.0%} (illustrative internal limit)"
+            f"({reg['eve_outlier_pct_tier1'].citation})"
         ),
         limit_type=REG,
         calibration_bank=cal["irrbb"]["bank"],
@@ -142,17 +153,11 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
         label="Worst 12m dNII / projected NII (parallel shocks, loss-positive)",
         unit="pct",
         value=nii_ratio,
-        status=rag_max(
-            nii_ratio,
-            ill["nii_loss_red_above_pct_nii_dec"],
-            ill["nii_loss_amber_above_pct_nii_dec"],
-        ),
+        status=INFO,
         limit_text=(
-            f"Red above {ill['nii_loss_red_above_pct_nii_dec']:.1%}, amber above "
-            f"{ill['nii_loss_amber_above_pct_nii_dec']:.1%} of NII (illustrative internal limit; "
-            "no regulatory dNII limit exists under SEOJK 12/2018)"
+            f"{NO_LIMIT}: SEOJK 12/2018 Bagian III.3 leaves dNII to the bank's internal method"
         ),
-        limit_type=ILL,
+        limit_type=None,
         calibration_bank=cal["irrbb"]["bank"],
         as_of=cal["irrbb"]["as_of"],
         source="alm-irrbb-repricing-engine_summary.json + data/raw/bca_irrbb_nii_base_2026h1.json",
@@ -166,12 +171,9 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
         label="FTP margin, Corporate Banking, case loan (matched)",
         unit="bps",
         value=m,
-        status=rag_min(m, ill["ftp_margin_red_below_bps"], ill["ftp_margin_amber_below_bps"]),
-        limit_text=(
-            f"Hurdle {ill['ftp_margin_red_below_bps']:.0f} bp red below, "
-            f"{ill['ftp_margin_amber_below_bps']:.0f} bp amber below (illustrative internal limit)"
-        ),
-        limit_type=ILL,
+        status=INFO,
+        limit_text=f"{NO_LIMIT}: margin hurdles are internal and not disclosed",
+        limit_type=None,
         calibration_bank=cal["ftp"]["bank"],
         as_of=cal["ftp"]["as_of"],
         source="alm-yield-curve-ftp_summary.json",
@@ -207,7 +209,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
             label=label,
             unit="pct",
             value=v,
-            status=rag_min(v, lcr_min.value_dec, ill["lcr_amber_below_dec"]),
+            status=rag_min(v, lcr_min.value_dec, None),
             limit_text=(
                 f"Min {lcr_min.value_dec:.0%} ({lcr_min.citation}); "
                 "stress reading, not a breach test"
@@ -257,9 +259,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, ill: dict, bca_base: dict
             label=label,
             unit="pct",
             value=v,
-            status=rag_max(
-                v, reg["eve_outlier_pct_tier1"].value_dec, ill["eve_amber_above_pct_tier1_dec"]
-            ),
+            status=rag_max(v, reg["eve_outlier_pct_tier1"].value_dec, None),
             limit_text=(
                 f"Outlier above {reg['eve_outlier_pct_tier1'].value_dec:.0%} of Tier 1 "
                 f"({reg['eve_outlier_pct_tier1'].citation})"

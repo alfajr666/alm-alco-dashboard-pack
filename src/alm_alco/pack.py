@@ -50,7 +50,7 @@ def fig_html(fig) -> str:
 
 
 def build_context(
-    summaries, att, bridge, kpis, realised, decisions, reg, ill, att_inputs, data_gaps, generated_at
+    summaries, att, bridge, kpis, realised, decisions, reg, att_inputs, data_gaps, generated_at
 ) -> dict:
     all_k = kpis + realised
     limited = [k for k in kpis if k["status"] != INFO]
@@ -191,10 +191,16 @@ def build_context(
                 "citation": reg["eve_outlier_pct_tier1"].citation,
             },
             {
-                "name": "All amber bands, LDR, dNII/NII, FTP margin hurdle",
-                "type": "illustrative internal limit",
-                "citation": "data/processed/illustrative_internal_limits.yaml; "
-                "not regulatory, not any bank's limit",
+                "name": "RIM target band",
+                "type": "regulatory",
+                "citation": reg["rim_lower"].citation,
+            },
+            {
+                "name": "LDR, dNII/NII, FTP margin",
+                "type": "no published limit",
+                "citation": (
+                    "monitored only; no regulatory limit and no bank discloses an internal one"
+                ),
             },
         ],
         "data_gaps": data_gaps,

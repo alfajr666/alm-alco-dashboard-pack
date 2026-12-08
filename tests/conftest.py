@@ -32,8 +32,7 @@ def att(inputs):
 
 @pytest.fixture(scope="session")
 def kpi_rows(summaries, inputs, limits):
-    reg, ill = limits
-    return kpis.build_kpis(summaries, inputs, reg, ill, data.load_bca_nii_base())
+    return kpis.build_kpis(summaries, inputs, limits, data.load_bca_nii_base(), data.load_rim())
 
 
 @pytest.fixture(scope="session")

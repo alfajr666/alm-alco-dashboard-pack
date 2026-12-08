@@ -32,7 +32,7 @@ ul.tight li { margin: 2px 0; }
 <p class="small">Every number on a chart also appears in a table.</p>
 
 <h2>Summary</h2>
-<p>Of the {{ counts.total }} KPIs with a limit, {{ counts.RED }} are red, {{ counts.AMBER }} amber and {{ counts.GREEN }} green.
+<p>Of the {{ counts.total }} KPIs with a limit, {{ counts.RED }} are red and {{ counts.GREEN }} green. KPIs with no published limit are shown for information.
 Base-position KPIs not green: {{ base_flags }}.</p>
 <table>
 <tr><th>Status</th><th>KPI</th><th class="num">Value</th><th>Calibration</th></tr>
@@ -43,7 +43,7 @@ Net interest income rose by {{ att.nii_change }}: volume {{ att.volume }}, rate 
 <p>The committee is asked to take {{ decisions|length }} decisions (see the last section). The annual running cost of the hedging and concession package in the hike case is {{ package_cost }}.</p>
 
 <h2>KPI dashboard</h2>
-<p class="small">Each KPI is shown with the bank or engine that calibrates it. The three upstream engines are calibrated to different banks; the table is not one bank's real position. Limits are regulatory minima where cited; every other limit is labelled an illustrative internal limit.</p>
+<p class="small">Each KPI is shown with the bank or engine that calibrates it. The three upstream engines are calibrated to different banks; the table is not one bank's real position. Every limit shown is a cited regulation: OJK minima and outlier test, and Bank Indonesia's RIM band. KPIs with no published limit are monitored and shown without a colour.</p>
 {% for group, rows in kpi_groups %}
 <h3>{{ group }}</h3>
 <table>
@@ -83,11 +83,11 @@ The combined scenario (top-depositor withdrawal plus market stress) takes the LC
 <tr><th>Scenario</th><th class="num">LCR</th><th class="num">NSFR</th><th class="num">Days of HQLA</th></tr>
 {% for s in scenarios %}<tr><td>{{ s.name }}</td><td class="num">{{ s.lcr }}</td><td class="num">{{ s.nsfr }}</td><td class="num">{{ s.days }}</td></tr>
 {% endfor %}</table>
-<p class="small">Stress shocks, outflow profile and action sizes are illustrative assumptions of the upstream engine.</p>
+<p class="small">Stress shock sizes and the repo action are sourced in the upstream engine; its daily outflow profile, run-off multipliers, renewal cut and TD Valas size are labelled design assumptions.</p>
 
 <h2>Funds transfer pricing</h2>
 <p>Case loan: IDR {{ ftp.principal }} bn, {{ ftp.tenor }}-year amortising, customer rate {{ ftp.customer_rate }}. Pooled FTP gives Corporate Banking a margin of {{ ftp.pooled_bps }}; matched-maturity FTP gives {{ ftp.matched_bps }}. Treasury carries {{ ftp.treasury_bps }}.
-The FTP engine uses illustrative term-liquidity premia, so levels are indicative.</p>
+The term liquidity premium is the PHEI AAA spread over the government curve, a market-wide proxy for bank funding.</p>
 <div class="fig">{{ figs.ftp }}</div>
 
 <h2>Decisions requested</h2>

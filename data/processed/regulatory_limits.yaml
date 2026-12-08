@@ -12,3 +12,11 @@ eve_outlier_pct_tier1:
   value_dec: 0.15
   citation: "SEOJK 12/SEOJK.03/2018 Bagian IV.2 (outlier test: max dEVE above 15% of Tier 1); BCBS SRP31.119"
   sources_row: R3
+rim_lower:
+  value_dec: 0.84
+  citation: "PADG No. 23 Tahun 2025 Pasal 7 huruf a (lower bound of the RIM target, conventional banks); kept at 84-94% by the BI Board meeting of 20-21 Oct 2026"
+  sources_row: R4
+rim_upper:
+  value_dec: 0.94
+  citation: "PADG No. 23 Tahun 2025 Pasal 7 huruf b (upper bound of the RIM target, conventional banks)"
+  sources_row: R4

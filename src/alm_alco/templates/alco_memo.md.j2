@@ -6,7 +6,7 @@ Data cutoff {{ as_of }}. Generated {{ generated_at }}.
 
 ## Summary
 
-Of the {{ counts.total }} KPIs with a limit, {{ counts.RED }} are red, {{ counts.AMBER }} amber and {{ counts.GREEN }} green. Base-position KPIs not green: {{ base_flags }}. {% if attention %}Items needing attention:
+Of the {{ counts.total }} KPIs with a limit, {{ counts.RED }} are red and {{ counts.GREEN }} green. KPIs with no published limit are shown for information. Base-position KPIs not green: {{ base_flags }}. {% if attention %}Items needing attention:
 {% for k in attention %}
 - {{ k.status }}: {{ k.label }}, {{ k.display }} ({{ k.calibration_bank }}, {{ k.as_of }}).
 {%- endfor %}{% endif %}

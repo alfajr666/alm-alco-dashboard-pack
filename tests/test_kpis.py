@@ -57,36 +57,36 @@ def test_rag_max_boundaries():
 
 def test_expected_status_per_kpi(kpi_rows):
     st = {k["id"]: k["status"] for k in kpi_rows}
-    assert st["lcr"] == st["nsfr"] == st["eve_worst"] == st["ldr"] == kpis.GREEN
-    assert st["stress_lcr_post"] == kpis.RED  # 99.53% is below the 100% minimum
+    assert st["lcr"] == st["nsfr"] == st["eve_worst"] == st["rim"] == kpis.GREEN
+    assert st["ldr"] == st["nii_worst"] == st["ftp_corp_margin"] == kpis.INFO
+    assert st["stress_lcr_post"] == kpis.RED  # below the 100% minimum
     assert st["stress_residual"] == kpis.RED
     assert st["case_eve_before"] == kpis.RED and st["case_eve_after"] == kpis.GREEN
-    assert st["ftp_corp_margin"] == kpis.AMBER
+    assert kpis.AMBER not in st.values()  # no invented early-warning bands
 
 
 def test_story_numbers_match_upstream_posts(kpi_rows):
     d = {k["id"]: k["display"] for k in kpi_rows}
     assert d["lcr"] == "125.77%" and d["nsfr"] == "108.82%"
-    assert d["stress_lcr_post"] == "99.53%" and d["stress_lcr_pre"] == "91.03%"
-    assert d["stress_residual"] == "IDR 1,823.2 bn"
+    assert d["stress_lcr_post"] == "91.43%" and d["stress_lcr_pre"] == "83.94%"
+    assert d["stress_residual"] == "IDR 35,759.2 bn"
     assert d["case_eve_before"] == "17.15%" and d["case_nim_before"] == "-40.0 bp"
 
 
 def test_regulatory_limits_cited(limits):
-    reg, _ = limits
+    reg = limits
     assert reg["lcr_min"].value_dec == 1.0 and "POJK 42" in reg["lcr_min"].citation
     assert reg["nsfr_min"].value_dec == 1.0 and "POJK 50" in reg["nsfr_min"].citation
     assert reg["eve_outlier_pct_tier1"].value_dec == 0.15
     assert "SEOJK 12" in reg["eve_outlier_pct_tier1"].citation
+    assert (reg["rim_lower"].value_dec, reg["rim_upper"].value_dec) == (0.84, 0.94)
+    assert "PADG No. 23 Tahun 2025" in reg["rim_lower"].citation
 
 
 def test_limit_labelling(kpi_rows, limits):
-    reg, _ = limits
     for k in kpi_rows:
         if k["limit_type"] == kpis.REG:
-            assert any(r.citation in k["limit_text"] for r in reg.values()), k["id"]
-        elif k["limit_type"] == kpis.ILL:
-            assert "illustrative internal limit" in k["limit_text"], k["id"]
+            assert any(r.citation in k["limit_text"] for r in limits.values()), k["id"]
         else:
             assert k["status"] == kpis.INFO
 
