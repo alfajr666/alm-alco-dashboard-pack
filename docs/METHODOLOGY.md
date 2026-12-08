@@ -20,9 +20,10 @@ Three vendored upstream `summary.json` files (SOURCES U1-U3), validated on load 
 | LCR minimum | 100% | POJK 42/POJK.03/2015 Pasal 2(4), as amended by POJK 19/2024 |
 | NSFR minimum | 100% | POJK 50/POJK.03/2017 Pasal 2(4), as amended by POJK 20/2024 |
 | dEVE outlier | above 15% of Tier 1 | SEOJK 12/SEOJK.03/2018 Bagian IV.2 |
-| all other bands | `illustrative_internal_limits.yaml` | illustrative internal limit |
+| RIM band | 84% to 94% | PADG No. 23 Tahun 2025 Pasal 7 |
+| LDR, dNII/NII, FTP margin | none | no regulatory limit; no Indonesian bank publishes an internal one |
 
-RAG: `rag_min` (higher is better) is red below the minimum, amber below the amber trigger, otherwise green. `rag_max` (lower is better) is red above the maximum, amber above the amber trigger. KPIs without any limit carry status INFO.
+Only published limits are used. RAG: `rag_min` (higher is better) is red below the minimum, otherwise green; `rag_max` (lower is better) is red above the maximum, otherwise green. A value exactly at a limit is green. The RIM row is green inside the band and red outside it. There is no amber: regulation sets no early-warning band and an invented one would not be data. KPIs without a published limit carry status INFO and are labelled "No published limit (monitored)".
 
 ## 4. Rate/volume attribution
 

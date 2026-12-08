@@ -43,16 +43,15 @@ def test_derived_nii_kpi_formula(kpi_rows, summaries):
 
 
 def test_rag_min_boundaries():
-    assert kpis.rag_min(0.99, 1.0, 1.1) == kpis.RED
-    assert kpis.rag_min(1.0, 1.0, 1.1) == kpis.AMBER  # at the minimum is not a breach
-    assert kpis.rag_min(1.1, 1.0, 1.1) == kpis.GREEN
-    assert kpis.rag_min(1.05, 1.0, None) == kpis.GREEN
+    assert kpis.rag_min(0.99, 1.0) == kpis.RED
+    assert kpis.rag_min(1.0, 1.0) == kpis.GREEN  # at the minimum is not a breach
+    assert kpis.rag_min(1.05, 1.0) == kpis.GREEN
 
 
 def test_rag_max_boundaries():
-    assert kpis.rag_max(0.16, 0.15, 0.10) == kpis.RED
-    assert kpis.rag_max(0.15, 0.15, 0.10) == kpis.AMBER
-    assert kpis.rag_max(0.10, 0.15, 0.10) == kpis.GREEN
+    assert kpis.rag_max(0.16, 0.15) == kpis.RED
+    assert kpis.rag_max(0.15, 0.15) == kpis.GREEN
+    assert kpis.rag_max(0.10, 0.15) == kpis.GREEN
 
 
 def test_expected_status_per_kpi(kpi_rows):
@@ -62,7 +61,7 @@ def test_expected_status_per_kpi(kpi_rows):
     assert st["stress_lcr_post"] == kpis.RED  # below the 100% minimum
     assert st["stress_residual"] == kpis.RED
     assert st["case_eve_before"] == kpis.RED and st["case_eve_after"] == kpis.GREEN
-    assert kpis.AMBER not in st.values()  # no invented early-warning bands
+    assert set(st.values()) <= {kpis.RED, kpis.GREEN, kpis.INFO}  # no invented bands
 
 
 def test_story_numbers_match_upstream_posts(kpi_rows):

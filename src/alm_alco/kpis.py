@@ -6,27 +6,19 @@ from __future__ import annotations
 from . import params
 from .data import get_path
 
-RED, AMBER, GREEN, INFO = "RED", "AMBER", "GREEN", "INFO"
+RED, GREEN, INFO = "RED", "GREEN", "INFO"
 REG = "regulatory"
 NO_LIMIT = "No published limit (monitored)"
 
 
-def rag_min(value: float, red_below: float, amber_below: float | None) -> str:
-    """Higher is better. Red below the minimum; amber below the early-warning level."""
-    if value < red_below:
-        return RED
-    if amber_below is not None and value < amber_below:
-        return AMBER
-    return GREEN
+def rag_min(value: float, red_below: float) -> str:
+    """Higher is better. Red below the regulatory minimum; a value at the minimum is green."""
+    return RED if value < red_below else GREEN
 
 
-def rag_max(value: float, red_above: float, amber_above: float | None) -> str:
-    """Lower is better. Red above the maximum; amber above the early-warning level."""
-    if value > red_above:
-        return RED
-    if amber_above is not None and value > amber_above:
-        return AMBER
-    return GREEN
+def rag_max(value: float, red_above: float) -> str:
+    """Lower is better. Red above the regulatory maximum; a value at the maximum is green."""
+    return RED if value > red_above else GREEN
 
 
 def fmt_value(value: float, unit: str) -> str:
@@ -103,7 +95,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
         label="Liquidity Coverage Ratio (LCR)",
         unit="pct",
         value=lcr,
-        status=rag_min(lcr, reg["lcr_min"].value_dec, None),
+        status=rag_min(lcr, reg["lcr_min"].value_dec),
         limit_text=f"Min {reg['lcr_min'].value_dec:.0%} ({reg['lcr_min'].citation})",
         limit_type=REG,
         calibration_bank=cal["liq"]["bank"],
@@ -118,7 +110,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
         label="Net Stable Funding Ratio (NSFR)",
         unit="pct",
         value=nsfr,
-        status=rag_min(nsfr, reg["nsfr_min"].value_dec, None),
+        status=rag_min(nsfr, reg["nsfr_min"].value_dec),
         limit_text=f"Min {reg['nsfr_min'].value_dec:.0%} ({reg['nsfr_min'].citation})",
         limit_type=REG,
         calibration_bank=cal["liq"]["bank"],
@@ -133,7 +125,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
         label="Worst dEVE / Tier 1 (six scenarios, loss-positive)",
         unit="pct",
         value=eve,
-        status=rag_max(eve, reg["eve_outlier_pct_tier1"].value_dec, None),
+        status=rag_max(eve, reg["eve_outlier_pct_tier1"].value_dec),
         limit_text=(
             f"Outlier above {reg['eve_outlier_pct_tier1'].value_dec:.0%} of Tier 1 "
             f"({reg['eve_outlier_pct_tier1'].citation})"
@@ -209,7 +201,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
             label=label,
             unit="pct",
             value=v,
-            status=rag_min(v, lcr_min.value_dec, None),
+            status=rag_min(v, lcr_min.value_dec),
             limit_text=(
                 f"Min {lcr_min.value_dec:.0%} ({lcr_min.citation}); "
                 "stress reading, not a breach test"
@@ -259,7 +251,7 @@ def build_kpis(summaries: dict, att_inputs, reg: dict, bca_base: dict, rim: dict
             label=label,
             unit="pct",
             value=v,
-            status=rag_max(v, reg["eve_outlier_pct_tier1"].value_dec, None),
+            status=rag_max(v, reg["eve_outlier_pct_tier1"].value_dec),
             limit_text=(
                 f"Outlier above {reg['eve_outlier_pct_tier1'].value_dec:.0%} of Tier 1 "
                 f"({reg['eve_outlier_pct_tier1'].citation})"

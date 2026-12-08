@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from . import __version__, params, plots
 from .data import get_path
 from .decisions import fmt_decision
-from .kpis import AMBER, GREEN, INFO, RED, fmt_value
+from .kpis import GREEN, INFO, RED, fmt_value
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 CONVENTION_TEXT = {
@@ -54,12 +54,10 @@ def build_context(
 ) -> dict:
     all_k = kpis + realised
     limited = [k for k in kpis if k["status"] != INFO]
-    counts = {s: sum(k["status"] == s for k in limited) for s in (RED, AMBER, GREEN)}
+    counts = {s: sum(k["status"] == s for k in limited) for s in (RED, GREEN)}
     counts["total"] = len(limited)
-    attention = [k for k in limited if k["status"] in (RED, AMBER)]
-    base_bad = [
-        k["label"] for k in kpis if k["group"] == "Base position" and k["status"] in (RED, AMBER)
-    ]
+    attention = [k for k in limited if k["status"] == RED]
+    base_bad = [k["label"] for k in kpis if k["group"] == "Base position" and k["status"] == RED]
     groups = []
     for g in dict.fromkeys(k["group"] for k in all_k):
         groups.append((g, [k for k in all_k if k["group"] == g]))

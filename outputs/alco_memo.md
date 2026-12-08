@@ -2,7 +2,7 @@
 
 > Illustrative scenario. Bank Nusantara Sejahtera is a composite fictional bank. Its metrics come from three separately calibrated engines (FTP: market data and Mandiri/BCA-scale proxies; IRRBB: BCA; liquidity: Mandiri bank-only). They are not one bank's real figures. The bank, its committee and its characters are fictional.
 
-Data cutoff 2026-11-30. Generated 2026-12-08T12:54:14+00:00.
+Data cutoff 2026-11-30. Generated 2026-12-08T12:56:29+00:00.
 
 ## Summary
 

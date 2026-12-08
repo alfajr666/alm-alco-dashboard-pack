@@ -20,7 +20,7 @@ The data flow is short.
 1. Three upstream `summary.json` files are vendored, byte for byte, into `data/raw/upstream/`. The repository has no imports from its siblings. A test compares each vendored file with the sibling's output when the sibling is present, and the pipeline records each file's SHA-256 digest in `outputs/summary.json`.
 2. A small raw file holds Bank Mandiri's published nine-month interest income, interest expense, net interest income (NII), net interest margin (NIM) and loan-to-deposit ratio (LDR), in the units the bank printed (IDR million). A loader converts it to IDR billion and validates it with a pydantic model, including the check that income minus expense equals NII.
 3. `attribution.py` decomposes the change in NII and builds the NIM bridge.
-4. `kpis.py` reads the upstream values, applies limits and assigns a red, amber or green status.
+4. `kpis.py` reads the upstream values, applies the published limits and assigns a red or green status, or marks the row as information where no limit is published.
 5. `pack.py` fills two Jinja2 templates, one for HTML and one for Markdown, from a single context dictionary. Plotly figures are embedded in the HTML.
 6. `scripts/run_pipeline.py` writes `outputs/alco_pack.html`, `outputs/alco_memo.md` and `outputs/summary.json`.
 
@@ -28,7 +28,7 @@ Two rules are enforced by tests rather than by good intentions. First, every num
 
 ## Three engines, three banks
 
-The upstream engines are not calibrated to one bank. The funds transfer pricing (FTP) engine uses market data as of 30 November 2026 with Mandiri- and BCA-scale proxies, and its term liquidity premium is illustrative. The interest rate risk in the banking book (IRRBB) engine is calibrated to Bank Central Asia's published June 2026 IRRBB table, on a September 2026 balance sheet. The liquidity engine rebuilds the Liquidity Coverage Ratio (LCR) and Net Stable Funding Ratio (NSFR) from Bank Mandiri's bank-only templates at 30 September 2026.
+The upstream engines are not calibrated to one bank. The funds transfer pricing (FTP) engine uses market data as of 30 November 2026 with Mandiri- and BCA-scale proxies, and its term liquidity premium is the PHEI AAA corporate spread over government bonds on the same date. The interest rate risk in the banking book (IRRBB) engine is calibrated to Bank Central Asia's published June 2026 IRRBB table, on a September 2026 balance sheet. The liquidity engine rebuilds the Liquidity Coverage Ratio (LCR) and Net Stable Funding Ratio (NSFR) from Bank Mandiri's bank-only templates at 30 September 2026.
 
 A pack that placed an LCR of one bank beside an economic value of equity of another, under a single bank's name, would be false. So each KPI row carries its calibration bank and as-of date, and the HTML banner states that the fictional bank is a composite whose metrics come from three separately calibrated engines. The same fields appear in `summary.json`, so a downstream consumer cannot miss them.
 
@@ -43,20 +43,17 @@ Limits are of two kinds, and the pack never mixes them.
 | LCR minimum | 100% | POJK 42/POJK.03/2015 Pasal 2(4), as amended by POJK 19/2024 |
 | NSFR minimum | 100% | POJK 50/POJK.03/2017 Pasal 2(4), as amended by POJK 20/2024 |
 | EVE outlier test | worst loss above 15% of Tier 1 | SEOJK 12/SEOJK.03/2018 Bagian IV.2 |
-| Everything else (amber bands, LDR band, dNII band, FTP margin hurdle) | see `illustrative_internal_limits.yaml` | illustrative internal limit |
+| RIM (macroprudential intermediation ratio) | 84% to 94% | PADG No. 23 Tahun 2025 Pasal 7 |
+| LDR, dNII/NII, FTP margin | none | no regulatory limit, and no Indonesian bank publishes an internal one |
 
-The regulatory rows were read through a summarising web tool and carry the caveat recorded in the upstream repositories' source tables. The amber bands are labelled in every row where they appear. The status logic is two small functions, one for ratios where higher is better and one where lower is better:
+The regulatory rows were read through a summarising web tool and carry the caveat recorded in the upstream repositories' source tables. No regulator or bank publishes an early-warning (amber) band, or a limit for the loan-to-deposit ratio, the NII loss or the FTP margin, so the pack does not invent one. Those three rows are now labelled "No published limit (monitored)" and carry no colour. The status logic is two one-line functions, one for ratios where higher is better and one where lower is better:
 
 ```python
-def rag_min(value, red_below, amber_below):
-    if value < red_below:
-        return RED
-    if amber_below is not None and value < amber_below:
-        return AMBER
-    return GREEN
+def rag_min(value, red_below):
+    return RED if value < red_below else GREEN
 ```
 
-A value exactly at a regulatory minimum is not a breach, and a test pins that boundary. The same function colours the combined-stress LCR after the contingency actions: 99.53% is below the minimum, so it is red. The pack says that this is a stress reading and not a breach test.
+A value exactly at a regulatory minimum is not a breach, and a test pins that boundary. The same function colours the combined-stress LCR after the contingency actions: 91.43% is below the minimum, so it is red. The pack says that this is a stress reading and not a breach test.
 
 One KPI is derived, not copied. The worst twelve-month change in NII is expressed against the projected income that BCA discloses as the denominator of its own NII ratio. That figure is not in the IRRBB engine's summary, so it is recorded in a separate raw file with its provenance, and the KPI is the engine's worst NII loss divided by it. The result is 2.38%, against the 2.51% BCA reports for its own book.
 
@@ -126,7 +123,7 @@ The suite has 57 tests. They cover hand-computed golden examples for the rate/vo
 - The ratio-table column mapping in the retrieved text is positional. The 2026 and 2025 columns were checked against other ratios in the same table that press reports quote, but the source was read through a summarising tool, not downloaded.
 - A press-reported 9M26 NIM of 4.43% appears in the FTP repository's source table. It is on a different basis and is not used here.
 - The upstream engines are calibrated to different banks and dates. The pack labels this and does not resolve it.
-- Stress shocks, hedge sizes, owners and every non-regulatory limit are illustrative assumptions.
+- The daily outflow profile, run-off multipliers and action sizes in the liquidity engine, the case-bank hedge sizes, and the owners are design assumptions. Stress shock sizes are sourced. Every limit in the pack is a published one.
 
 ## Data
 
