@@ -2,7 +2,7 @@
 
 | id | decision | reason |
 |---|---|---|
-| DEC-01 | **Python 3.12 or newer** (architect amendment): `requires-python >=3.12`, black target py312, CI matrix 3.12 and 3.13, README badge to match. The Colab setup cell installs only missing packages and never reinstalls numpy, pandas or scipy. | numpy 2.5.3 and scipy 1.18.1 require 3.12. |
+| DEC-01 | **Python 3.12 or newer** (architect amendment): `requires-python >=3.12`, black target py312, README badge to match. The Colab setup cell installs only missing packages and never reinstalls numpy, pandas or scipy. | numpy 2.5.3 and scipy 1.18.1 require 3.12. |
 | DEC-02 | jinja2 3.1.6 added (permitted for P4). | HTML pack and memo templating. |
 | DEC-03 | Rate/volume at total earning-asset level with average earning assets implied from NII and NIM, instead of class-level attribution. | Class-level data not retrievable (GAP-P4-01/02). |
 | DEC-04 | Cross-term convention: reported on its own line by default (volume at old rate, rate on old balance, cross = dV x dr). Three allocation conventions are available and all sum to the same total. | Makes the convention visible rather than burying it in one effect. |
