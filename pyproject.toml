@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alm-alco-dashboard-pack"
+version = "0.1.0"
+description = "ALCO dashboard pack generator: KPI table with RAG limits, rate/volume NII attribution, NIM bridge, one-file HTML pack and memo, built from three upstream ALM engine outputs"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Gilang Fajar Wijayanto" }]
+dependencies = ["numpy", "pandas", "scipy", "plotly", "pydantic>=2", "pyyaml", "jinja2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alm_alco = ["templates/*.j2"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

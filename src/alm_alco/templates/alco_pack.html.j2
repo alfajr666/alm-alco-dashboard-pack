@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALCO pack: Bank Nusantara Sejahtera (illustrative)</title>
+<style>
+:root { --ink:#191919; --muted:#666; --grid:#e6e6e6; --blue:#257de0; --orange:#f47230; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink);
+  max-width: 1040px; margin: 24px auto; padding: 0 16px; line-height: 1.5; background:#fff; }
+h1 { font-size: 26px; margin-bottom: 4px; } h2 { font-size: 20px; margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bottom: 4px; }
+h3 { font-size: 16px; margin-top: 24px; }
+.banner { border: 1px solid var(--ink); background: #f7f7f7; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.meta { color: var(--muted); font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0; }
+th, td { border-bottom: 1px solid var(--grid); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #fafafa; font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.badge { display: inline-block; min-width: 64px; text-align: center; padding: 1px 8px; border-radius: 3px; font-weight: 700; font-size: 12px; color:#fff; }
+.RED { background:#b3261e; } .AMBER { background:#b26a00; } .GREEN { background:#1b6e2f; } .INFO { background:#666; }
+.small { font-size: 12px; color: var(--muted); }
+.fig { margin: 8px 0 16px; border: 1px solid var(--grid); padding: 4px; }
+ul.tight li { margin: 2px 0; }
+@media print { .fig { page-break-inside: avoid; } }
+</style>
+<script>{{ plotly_js }}</script>
+</head>
+<body>
+<h1>Asset and Liability Committee pack</h1>
+<div class="meta">Bank Nusantara Sejahtera (fictional composite). Data cutoff {{ as_of }}. Generated {{ generated_at }}. Pack version {{ version }}.</div>
+<div class="banner"><strong>{{ banner }}</strong></div>
+<p class="small">Every number on a chart also appears in a table.</p>
+
+<h2>Summary</h2>
+<p>Of the {{ counts.total }} KPIs with a limit, {{ counts.RED }} are red, {{ counts.AMBER }} amber and {{ counts.GREEN }} green.
+Base-position KPIs not green: {{ base_flags }}.</p>
+<table>
+<tr><th>Status</th><th>KPI</th><th class="num">Value</th><th>Calibration</th></tr>
+{% for k in attention %}<tr><td><span class="badge {{ k.status }}">{{ k.status }}</span></td><td>{{ k.label }}</td><td class="num">{{ k.display }}</td><td>{{ k.calibration_bank }}, {{ k.as_of }}</td></tr>
+{% endfor %}</table>
+<p>Realised margin ({{ mandiri_bank }}): NIM moved from {{ nim.p0 }} to {{ nim.p1 }}, a change of {{ nim.change }}.
+Net interest income rose by {{ att.nii_change }}: volume {{ att.volume }}, rate {{ att.rate }}, cross term {{ att.cross }} (cross term shown separately).</p>
+<p>The committee is asked to take {{ decisions|length }} decisions (see the last section). The annual running cost of the hedging and concession package in the hike case is {{ package_cost }}.</p>
+
+<h2>KPI dashboard</h2>
+<p class="small">Each KPI is shown with the bank or engine that calibrates it. The three upstream engines are calibrated to different banks; the table is not one bank's real position. Limits are regulatory minima where cited; every other limit is labelled an illustrative internal limit.</p>
+{% for group, rows in kpi_groups %}
+<h3>{{ group }}</h3>
+<table>
+<tr><th>Status</th><th>KPI</th><th class="num">Value</th><th>Limit and basis</th><th>Calibration bank</th><th>As of</th></tr>
+{% for k in rows %}<tr><td><span class="badge {{ k.status }}">{{ k.status }}</span></td><td>{{ k.label }}</td><td class="num">{{ k.display }}</td><td>{{ k.limit_text }}</td><td>{{ k.calibration_bank }}</td><td>{{ k.as_of }}</td></tr>
+{% endfor %}</table>
+{% endfor %}
+
+<h2>Net interest margin and NII attribution</h2>
+<p>Basis: {{ mandiri_bank }}, nine months to {{ att_asof.p1 }} against nine months to {{ att_asof.p0 }}. Average earning assets are implied from disclosed NII and NIM; the bank's class-level balances were not retrievable (see data gaps). Cross-term convention: {{ att.convention_text }}</p>
+<table>
+<tr><th>Effect (IDR bn)</th><th class="num">Assets (interest income)</th><th class="num">Funding (interest expense)</th><th class="num">Net NII</th></tr>
+{% for r in att_rows %}<tr><td>{{ r.label }}</td><td class="num">{{ r.assets }}</td><td class="num">{{ r.liabilities }}</td><td class="num">{{ r.net }}</td></tr>
+{% endfor %}</table>
+<p class="small">Mix effect: not identifiable without class-level balances; shown as zero. The rows sum exactly to the reported NII change of {{ att.nii_change }}.</p>
+<div class="fig">{{ figs.nii }}</div>
+<table>
+<tr><th>NIM bridge</th><th class="num">bp</th></tr>
+{% for s in bridge_rows %}<tr><td>{{ s.label }}</td><td class="num">{{ s.bps }}</td></tr>
+{% endfor %}</table>
+<div class="fig">{{ figs.nim }}</div>
+
+<h2>Interest rate risk in the banking book</h2>
+<p>Engine calibrated to {{ irrbb_bank }}. Worst dEVE is {{ eve_worst.pct }} of Tier 1 in the {{ eve_worst.scenario }} scenario against the regulatory outlier threshold of {{ eve_worst.threshold }}.
+Worst twelve-month dNII is {{ nii_worst.loss }}, or {{ nii_worst.pct }} of the disclosed projected income base.</p>
+<div class="fig">{{ figs.eve }}</div>
+<p>Case bank (fictional, {{ case.scale }} of the BCA book): a {{ case.hike }} hike takes twelve-month NII down by {{ case.nii_before }}, a NIM change of {{ case.nim_before }}, and worst dEVE to {{ case.eve_before }} of Tier 1 ({{ case.eve_status_before }}).
+After the {{ case.irs_tenor }} pay-fixed swap and the loan conversion, NIM change is {{ case.nim_after }} and worst dEVE {{ case.eve_after }}.</p>
+<div class="fig">{{ figs.case_eve }}</div>
+
+<h2>Liquidity</h2>
+<p>Engine calibrated to {{ liq_bank }}, position {{ liq_asof }}. LCR {{ lcr }}, NSFR {{ nsfr }}, against regulatory minima of {{ lcr_min }} ({{ lcr_reg }}) and {{ nsfr_min }} ({{ nsfr_reg }}).
+The combined scenario (top-depositor withdrawal plus market stress) takes the LCR to {{ stress.pre }}; after the three contingency actions it is {{ stress.post }}, leaving a residual HQLA shortfall of {{ stress.resid }}.</p>
+<div class="fig">{{ figs.liq }}</div>
+<div class="fig">{{ figs.cfp }}</div>
+<table>
+<tr><th>Scenario</th><th class="num">LCR</th><th class="num">NSFR</th><th class="num">Days of HQLA</th></tr>
+{% for s in scenarios %}<tr><td>{{ s.name }}</td><td class="num">{{ s.lcr }}</td><td class="num">{{ s.nsfr }}</td><td class="num">{{ s.days }}</td></tr>
+{% endfor %}</table>
+<p class="small">Stress shocks, outflow profile and action sizes are illustrative assumptions of the upstream engine.</p>
+
+<h2>Funds transfer pricing</h2>
+<p>Case loan: IDR {{ ftp.principal }} bn, {{ ftp.tenor }}-year amortising, customer rate {{ ftp.customer_rate }}. Pooled FTP gives Corporate Banking a margin of {{ ftp.pooled_bps }}; matched-maturity FTP gives {{ ftp.matched_bps }}. Treasury carries {{ ftp.treasury_bps }}.
+The FTP engine uses illustrative term-liquidity premia, so levels are indicative.</p>
+<div class="fig">{{ figs.ftp }}</div>
+
+<h2>Decisions requested</h2>
+<table>
+<tr><th>Id</th><th>Area</th><th>Decision</th><th>Owner (fictional role)</th><th>Cost</th><th>KPI impact</th></tr>
+{% for d in decisions %}<tr><td>{{ d.id }}</td><td>{{ d.area }}</td><td>{{ d.title }}</td><td>{{ d.owner }}</td>
+<td>{% for c in d.cost %}{{ c.label }}: {{ c.display }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+<td>{% for c in d.kpi_impact %}{{ c.label }}: {{ c.display }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+{% endfor %}</table>
+
+<h2>Provenance, limits and data gaps</h2>
+<table>
+<tr><th>Engine</th><th>Calibration bank</th><th>As of</th><th>Generated</th></tr>
+{% for u in upstream %}<tr><td>{{ u.repo }}</td><td>{{ u.bank }}</td><td>{{ u.as_of }}</td><td>{{ u.generated_at }}</td></tr>
+{% endfor %}</table>
+<table>
+<tr><th>Limit</th><th>Type</th><th>Citation or label</th></tr>
+{% for l in limits %}<tr><td>{{ l.name }}</td><td>{{ l.type }}</td><td>{{ l.citation }}</td></tr>
+{% endfor %}</table>
+<h3>Data gaps carried into this pack</h3>
+<ul class="tight">
+{% for g in data_gaps %}<li>{{ g }}</li>
+{% endfor %}</ul>
+</body>
+</html>

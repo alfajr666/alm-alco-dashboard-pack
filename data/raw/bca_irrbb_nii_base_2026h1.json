@@ -1,0 +1,9 @@
+{
+  "_provenance": "BCA consolidated IRRBB disclosure at 2026-06-30: the NII-ratio denominator (projected income) and the reported worst NII loss. Value copied from the vendored raw file alm-irrbb-repricing-engine/data/raw/bca_irrbb_headline_2026-06-30.csv (Consolidated, NII_combined row); its source is the P2 SOURCES.md row 'Bank Central Asia (BCA) disclosed IRRBB'. Not present in the P2 summary.json, hence recorded here.",
+  "bank": "PT Bank Central Asia Tbk (consolidated)",
+  "as_of": "2026-06-30",
+  "projected_income_idr_mn": 88330685,
+  "reported_max_nii_loss_idr_mn": 2216850,
+  "reported_ratio_pct": 2.51,
+  "source_url": "https://www.bca.co.id/-/media/Feature/Report/File/S8/Laporan-Triwulan/2026/20260731-laporan-eksposur-risiko-dan-permodalan-juni-2026-ind.pdf"
+}

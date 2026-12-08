@@ -1,0 +1,62 @@
+# ALCO memo: Bank Nusantara Sejahtera (illustrative)
+
+> {{ banner }}
+
+Data cutoff {{ as_of }}. Generated {{ generated_at }}.
+
+## Summary
+
+Of the {{ counts.total }} KPIs with a limit, {{ counts.RED }} are red, {{ counts.AMBER }} amber and {{ counts.GREEN }} green. Base-position KPIs not green: {{ base_flags }}. {% if attention %}Items needing attention:
+{% for k in attention %}
+- {{ k.status }}: {{ k.label }}, {{ k.display }} ({{ k.calibration_bank }}, {{ k.as_of }}).
+{%- endfor %}{% endif %}
+
+Realised margin ({{ mandiri_bank }}): NIM moved from {{ nim.p0 }} to {{ nim.p1 }} ({{ nim.change }}). NII rose by {{ att.nii_change }}: volume {{ att.volume }}, rate {{ att.rate }}, cross term {{ att.cross }}.
+
+## KPI dashboard
+{% for group, rows in kpi_groups %}
+### {{ group }}
+
+| Status | KPI | Value | Limit and basis | Calibration bank | As of |
+|---|---|---|---|---|---|
+{% for k in rows -%}
+| {{ k.status }} | {{ k.label }} | {{ k.display }} | {{ k.limit_text }} | {{ k.calibration_bank }} | {{ k.as_of }} |
+{% endfor %}
+{%- endfor %}
+## NIM bridge and attribution
+
+Cross-term convention: {{ att.convention_text }}
+
+| Effect (IDR bn) | Assets | Funding | Net NII |
+|---|---|---|---|
+{% for r in att_rows -%}
+| {{ r.label }} | {{ r.assets }} | {{ r.liabilities }} | {{ r.net }} |
+{% endfor %}
+| NIM bridge | bp |
+|---|---|
+{% for s in bridge_rows -%}
+| {{ s.label }} | {{ s.bps }} |
+{% endfor %}
+## IRRBB
+
+Worst dEVE {{ eve_worst.pct }} of Tier 1 ({{ eve_worst.scenario }}), outlier threshold {{ eve_worst.threshold }}. Worst twelve-month dNII {{ nii_worst.loss }} ({{ nii_worst.pct }} of projected income). Case bank: hike {{ case.hike }} gives NIM change {{ case.nim_before }} and worst dEVE {{ case.eve_before }}; after swap and conversion {{ case.nim_after }} and {{ case.eve_after }}.
+
+## Liquidity
+
+LCR {{ lcr }}, NSFR {{ nsfr }} (minima {{ lcr_min }} and {{ nsfr_min }}). Combined stress LCR {{ stress.pre }}, {{ stress.post }} after actions, residual shortfall {{ stress.resid }}.
+
+## FTP
+
+Case loan margin: pooled {{ ftp.pooled_bps }}, matched {{ ftp.matched_bps }}; Treasury carry {{ ftp.treasury_bps }}.
+
+## Decisions requested
+
+| Id | Decision | Owner | Cost | KPI impact |
+|---|---|---|---|---|
+{% for d in decisions -%}
+| {{ d.id }} | {{ d.title }} | {{ d.owner }} | {% for c in d.cost %}{{ c.label }}: {{ c.display }}{% if not loop.last %}; {% endif %}{% endfor %} | {% for c in d.kpi_impact %}{{ c.label }}: {{ c.display }}{% if not loop.last %}; {% endif %}{% endfor %} |
+{% endfor %}
+## Data gaps
+{% for g in data_gaps %}
+- {{ g }}
+{%- endfor %}

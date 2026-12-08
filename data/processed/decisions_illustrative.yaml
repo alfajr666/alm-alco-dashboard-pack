@@ -1,0 +1,83 @@
+# Decisions requested of the ALCO. Owners are fictional roles. Every figure is a reference
+# into a vendored upstream summary.json: "<ftp|irrbb|liq>:<path/with/slashes>". No numbers here.
+- id: D1
+  title: "Move to matched-maturity FTP for term loans"
+  owner: "CFO, with Head of Treasury"
+  area: FTP
+  cost:
+    - {label: "First-year margin reclassified from Corporate Banking to Treasury", ref: "ftp:highlights/pooled_vs_matched_origination_reclass_bn", fmt: "idr_bn"}
+  kpi_impact:
+    - {label: "Corporate Banking margin on the case loan, pooled", ref: "ftp:highlights/case_pooled_margin_bps", fmt: "bps"}
+    - {label: "Corporate Banking margin, matched", ref: "ftp:highlights/case_matched_margin_bps", fmt: "bps"}
+- id: D2
+  title: "Hedge the case loan with a pay-fixed swap matched to its duration"
+  owner: "Head of Treasury"
+  area: FTP
+  cost:
+    - {label: "Annual carry (government par rate as swap proxy)", ref: "ftp:case_study/hedge/annual_carry_cost_idr_bn", fmt: "idr_bn_pa"}
+  kpi_impact:
+    - {label: "Bank-total year-1 change in the BI-Rate shock case (unhedged)", ref: "ftp:highlights/plus50_bank_total_change_bn", fmt: "idr_bn"}
+- id: D3
+  title: "Execute the selected pay-fixed swap against the hike scenario"
+  owner: "Head of Treasury"
+  area: IRRBB
+  cost:
+    - {label: "Annual carry", ref: "irrbb:case_40bps/irs_choice/carry_cost_idr_bn_per_year", fmt: "idr_bn_pa"}
+  kpi_impact:
+    - {label: "Worst dEVE, % of Tier 1: before", ref: "irrbb:case_40bps/before/worst_loss_pct_tier1", fmt: "pct"}
+    - {label: "Worst dEVE, % of Tier 1: after swap", ref: "irrbb:case_40bps/after_irs/worst_loss_pct_tier1", fmt: "pct"}
+- id: D4
+  title: "Convert part of the fixed-rate loan book to floating"
+  owner: "Head of Corporate Banking"
+  area: IRRBB
+  cost:
+    - {label: "Annual concession on converted notional", ref: "irrbb:case_40bps/conversion/concession_cost_idr_bn_per_year", fmt: "idr_bn_pa"}
+  kpi_impact:
+    - {label: "NIM change in the hike scenario: before", ref: "irrbb:case_40bps/before/nim_change_bps", fmt: "bps"}
+    - {label: "NIM change in the hike scenario: after swap and conversion", ref: "irrbb:case_40bps/after_both/nim_change_bps", fmt: "bps"}
+- id: D5
+  title: "Approve the combined hedge and concession premium"
+  owner: "CFO"
+  area: IRRBB
+  cost:
+    - {label: "Combined annual cost, before tax", ref: "irrbb:case_40bps/hedge_cost_total_idr_bn_per_year", fmt: "idr_bn_pa"}
+  kpi_impact:
+    - {label: "twelve-month NII loss in the hike scenario: before", ref: "irrbb:case_40bps/before/nii_hike_idr_bn", fmt: "idr_bn"}
+    - {label: "twelve-month NII loss in the hike scenario: after both", ref: "irrbb:case_40bps/after_both/nii_hike_idr_bn", fmt: "idr_bn"}
+- id: D6
+  title: "Pre-arrange and test the SBN term-repo line"
+  owner: "Head of Treasury"
+  area: Liquidity
+  cost:
+    - {label: "HQLA given up when drawn (combined stress)", ref: "liq:cfp_actions/D. Combined (B and C)/actions/0/hqla_change_idr_bn", fmt: "idr_bn"}
+  kpi_impact:
+    - {label: "Cash raised", ref: "liq:cfp_actions/D. Combined (B and C)/actions/0/liquidity_raised_idr_bn", fmt: "idr_bn"}
+    - {label: "LCR effect, standalone", ref: "liq:cfp_actions/D. Combined (B and C)/actions/0/standalone_lcr_impact_pp", fmt: "pp"}
+- id: D7
+  title: "Launch the TD Valas mobilisation programme"
+  owner: "Head of Treasury, with Head of Corporate Banking"
+  area: Liquidity
+  cost:
+    - {label: "Funding premium over existing deposits", ref: null, fmt: "not_priced"}
+  kpi_impact:
+    - {label: "HQLA added", ref: "liq:cfp_actions/D. Combined (B and C)/actions/2/hqla_change_idr_bn", fmt: "idr_bn"}
+    - {label: "LCR effect, standalone", ref: "liq:cfp_actions/D. Combined (B and C)/actions/2/standalone_lcr_impact_pp", fmt: "pp"}
+    - {label: "NSFR effect, standalone", ref: "liq:cfp_actions/D. Combined (B and C)/actions/2/standalone_nsfr_impact_pp", fmt: "pp"}
+- id: D8
+  title: "Tighten renewal of maturing performing loans (committed facilities excluded)"
+  owner: "Head of Corporate Banking"
+  area: Liquidity
+  cost:
+    - {label: "Lending volume forgone", ref: null, fmt: "not_priced"}
+  kpi_impact:
+    - {label: "Additional counted inflows", ref: "liq:cfp_actions/D. Combined (B and C)/actions/1/counted_inflows_change_idr_bn", fmt: "idr_bn"}
+    - {label: "LCR effect, standalone", ref: "liq:cfp_actions/D. Combined (B and C)/actions/1/standalone_lcr_impact_pp", fmt: "pp"}
+- id: D9
+  title: "Close the residual combined-stress shortfall (additional HQLA or larger TD Valas target)"
+  owner: "CFO and Head of Treasury, decision at next meeting"
+  area: Liquidity
+  cost:
+    - {label: "Residual HQLA shortfall to the LCR minimum after the three actions", ref: "liq:cfp_actions/D. Combined (B and C)/post_action_hqla_shortfall_to_100pct_idr_bn", fmt: "idr_bn"}
+  kpi_impact:
+    - {label: "Combined-stress LCR before actions", ref: "liq:cfp_actions/D. Combined (B and C)/pre_action_lcr", fmt: "pct"}
+    - {label: "Combined-stress LCR after actions", ref: "liq:cfp_actions/D. Combined (B and C)/post_action_lcr", fmt: "pct"}

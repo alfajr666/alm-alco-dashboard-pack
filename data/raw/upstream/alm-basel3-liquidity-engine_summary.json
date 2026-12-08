@@ -1,0 +1,512 @@
+{
+  "project": "alm-basel3-liquidity-engine",
+  "as_of": "2026-11-30",
+  "generated_at": "2026-12-08T03:12:45+00:00",
+  "units": {
+    "idr": "IDR bn",
+    "usd": "USD mn",
+    "rates": "decimal"
+  },
+  "data_gaps": [
+    "BRI (BBRI) Q3 2026 LCR/NSFR template not retrievable; calibration uses Bank Mandiri only.",
+    "Bank Mandiri top-20 depositor concentration not disclosed; stress share is an illustrative assumption.",
+    "Disclosed HQLA is not split by Level 1/2A/2B; engine treats it as Level 1 (see DECISIONS).",
+    "Bank Indonesia repo haircut not retrieved; CFP repo haircut is an illustrative assumption.",
+    "Final Lampiran I of POJK 42/2015 (cap formula) and POJK 50/2017 (factor tables) not extractable; BCBS text and OJK draft annex used, factors verified against Mandiri's weighted columns.",
+    "Stress scenario shocks, daily outflow profile and CFP sizes are illustrative assumptions."
+  ],
+  "bank": {
+    "name": "PT Bank Mandiri (Persero) Tbk",
+    "basis": "bank_only",
+    "disclosure_position_date": "2026-09-30",
+    "note": "Calibrates the book to the bank's own Q3 2026 LCR/NSFR disclosure."
+  },
+  "lcr": {
+    "hqla_l1": 364113.242,
+    "hqla_l2a": 0.0,
+    "hqla_l2b": 0.0,
+    "hqla_total_post_cap": 364113.242,
+    "outflows": 588245.3859999999,
+    "inflows": 298745.969,
+    "inflows_capped": 298745.969,
+    "inflow_cap_idr_bn": 441184.03949999996,
+    "net_outflows": 289499.41699999996,
+    "lcr": 1.2577339387180875,
+    "inflow_cap_binding": false,
+    "hqla_basis": "Disclosed total HQLA treated as Level 1; the disclosure does not split Level 2A/2B (assumption, see docs/DECISIONS.md)."
+  },
+  "nsfr": {
+    "asf": 1541492.82915,
+    "rsf": 1416502.42415,
+    "nsfr": 1.0882387512149885,
+    "asf_by_category": {
+      "capital": 288061.05,
+      "retail_stable": 309285.79624999996,
+      "retail_less_stable": 243943.6699,
+      "corp_operational": 388670.261,
+      "corp_nonfi_other": 311532.052,
+      "fi_cb_funding": 0.0,
+      "interdependent_liabilities": 0.0,
+      "other_liabilities": 0.0
+    },
+    "rsf_by_category": {
+      "operational_deposits_at_fi": 32323.3255,
+      "loans_fi_secured_level1": 1943.3445000000002,
+      "loans_fi_other": 48594.0838,
+      "loans_nonfi_gt35rw": 918962.06025,
+      "loans_nonfi_le35rw": 179511.96705,
+      "mortgages_gt35rw": 52471.76135,
+      "mortgages_le35rw": 65.9161,
+      "securities_performing_non_hqla": 16674.5656,
+      "interdependent_assets": 0.0,
+      "derivative_assets": 1675.549,
+      "hqla_for_nsfr": 40969.096,
+      "other_assets_ex_derivatives": 105064.573,
+      "derivative_liabilities_gross": 3424.26,
+      "off_balance_sheet": 14821.922
+    }
+  },
+  "stress_scenarios": [
+    {
+      "name": "A. Regulatory baseline",
+      "lcr": 1.2577339387180875,
+      "nsfr": 1.0882387512149885,
+      "survival_days": 37.73201816154263,
+      "hqla_used": 289499.41699999996,
+      "hqla_post_shock": 364113.242,
+      "net_outflows": 289499.41699999996,
+      "details": {
+        "top20_withdrawn_idr_bn": 0.0,
+        "extra_retail_runoff_idr_bn": 0.0,
+        "sbn_value_idr_bn": 160683.17369460003
+      }
+    },
+    {
+      "name": "B. Top-20 corporate depositor withdrawal",
+      "lcr": 1.0329808424288915,
+      "nsfr": 1.0563277685866852,
+      "survival_days": 30.989425272866747,
+      "hqla_used": 352487.8943,
+      "hqla_post_shock": 364113.242,
+      "net_outflows": 352487.8943,
+      "details": {
+        "top20_withdrawn_idr_bn": 90403.96850000002,
+        "extra_retail_runoff_idr_bn": 0.0,
+        "sbn_value_idr_bn": 160683.17369460003
+      }
+    },
+    {
+      "name": "C. Market-wide: SBN haircut widening and higher retail run-off",
+      "lcr": 1.0849773089695705,
+      "nsfr": 1.0641756057738827,
+      "survival_days": 32.54931926908711,
+      "hqla_used": 328190.3504999999,
+      "hqla_post_shock": 356079.08331527,
+      "net_outflows": 328190.3504999999,
+      "details": {
+        "top20_withdrawn_idr_bn": 0.0,
+        "extra_retail_runoff_idr_bn": 37005.641,
+        "sbn_value_idr_bn": 160683.17369460003
+      }
+    },
+    {
+      "name": "D. Combined (B and C)",
+      "lcr": 0.9102718705863204,
+      "nsfr": 1.0322646231455794,
+      "survival_days": 14.395413311773511,
+      "hqla_used": 356079.08331527,
+      "hqla_post_shock": 356079.08331527,
+      "net_outflows": 391178.8277999999,
+      "details": {
+        "top20_withdrawn_idr_bn": 90403.96850000002,
+        "extra_retail_runoff_idr_bn": 37005.641,
+        "sbn_value_idr_bn": 160683.17369460003
+      }
+    }
+  ],
+  "cfp_actions": {
+    "A. Regulatory baseline": {
+      "scenario": "A. Regulatory baseline",
+      "pre_action_lcr": 1.2577339387180875,
+      "pre_action_nsfr": 1.0882387512149885,
+      "actions": [
+        {
+          "action": "Term repo of SBN with BI / interbank",
+          "key": "repo",
+          "standalone_lcr_impact_pp": -0.6937974839453576,
+          "standalone_nsfr_impact_pp": 0.0,
+          "cumulative_lcr": 1.250795963878634,
+          "cumulative_nsfr": 1.0882387512149885,
+          "liquidity_raised_idr_bn": 38162.253752467506,
+          "hqla_change_idr_bn": -2008.539671182516,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": 0.0
+        },
+        {
+          "action": "Stop rolling over maturing performing loans",
+          "key": "renewal",
+          "standalone_lcr_impact_pp": 2.318843893042488,
+          "standalone_nsfr_impact_pp": 0.2016867691317925,
+          "cumulative_lcr": 1.2738564895828088,
+          "cumulative_nsfr": 1.0902556189063064,
+          "liquidity_raised_idr_bn": 0.0,
+          "hqla_change_idr_bn": 0.0,
+          "counted_inflows_change_idr_bn": 5240.785600000003,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": -2620.3928000000305
+        },
+        {
+          "action": "TD Valas mobilisation",
+          "key": "td",
+          "standalone_lcr_impact_pp": 10.362715169129345,
+          "standalone_nsfr_impact_pp": 1.0589462992977916,
+          "cumulative_lcr": 1.379394181973176,
+          "cumulative_nsfr": 1.1008647076898153,
+          "liquidity_raised_idr_bn": 30000.0,
+          "hqla_change_idr_bn": 30000.0,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 15000.0,
+          "rsf_change_idr_bn": 0.0
+        }
+      ],
+      "post_action_lcr": 1.379394181973176,
+      "post_action_nsfr": 1.1008647076898153,
+      "pre_action_hqla_shortfall_to_100pct_idr_bn": 0.0,
+      "post_action_hqla_shortfall_to_100pct_idr_bn": 0.0
+    },
+    "B. Top-20 corporate depositor withdrawal": {
+      "scenario": "B. Top-20 corporate depositor withdrawal",
+      "pre_action_lcr": 1.0329808424288915,
+      "pre_action_nsfr": 1.0563277685866852,
+      "actions": [
+        {
+          "action": "Term repo of SBN with BI / interbank",
+          "key": "repo",
+          "standalone_lcr_impact_pp": -0.5698180572048628,
+          "standalone_nsfr_impact_pp": 0.0,
+          "cumulative_lcr": 1.027282661856843,
+          "cumulative_nsfr": 1.0563277685866852,
+          "liquidity_raised_idr_bn": 38162.253752467506,
+          "hqla_change_idr_bn": -2008.539671182516,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": 0.0
+        },
+        {
+          "action": "Stop rolling over maturing performing loans",
+          "key": "renewal",
+          "standalone_lcr_impact_pp": 1.5590140244347461,
+          "standalone_nsfr_impact_pp": 0.19577260463532475,
+          "cumulative_lcr": 1.0427868029900678,
+          "cumulative_nsfr": 1.0582854946330384,
+          "liquidity_raised_idr_bn": 0.0,
+          "hqla_change_idr_bn": 0.0,
+          "counted_inflows_change_idr_bn": 5240.785600000003,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": -2620.3928000000305
+        },
+        {
+          "action": "TD Valas mobilisation",
+          "key": "td",
+          "standalone_lcr_impact_pp": 8.510930583751385,
+          "standalone_nsfr_impact_pp": 1.0589462992977916,
+          "cumulative_lcr": 1.1291806108818367,
+          "cumulative_nsfr": 1.0688945834165473,
+          "liquidity_raised_idr_bn": 30000.0,
+          "hqla_change_idr_bn": 30000.0,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 15000.0,
+          "rsf_change_idr_bn": 0.0
+        }
+      ],
+      "post_action_lcr": 1.1291806108818367,
+      "post_action_nsfr": 1.0688945834165473,
+      "pre_action_hqla_shortfall_to_100pct_idr_bn": 0.0,
+      "post_action_hqla_shortfall_to_100pct_idr_bn": 0.0
+    },
+    "C. Market-wide: SBN haircut widening and higher retail run-off": {
+      "scenario": "C. Market-wide: SBN haircut widening and higher retail run-off",
+      "pre_action_lcr": 1.0849773089695705,
+      "pre_action_nsfr": 1.0641756057738827,
+      "actions": [
+        {
+          "action": "Term repo of SBN with BI / interbank",
+          "key": "repo",
+          "standalone_lcr_impact_pp": -0.5985006080603261,
+          "standalone_nsfr_impact_pp": 0.0,
+          "cumulative_lcr": 1.0789923028889672,
+          "cumulative_nsfr": 1.0641756057738827,
+          "liquidity_raised_idr_bn": 37320.20362341931,
+          "hqla_change_idr_bn": -1964.2212433378445,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": 0.0
+        },
+        {
+          "action": "Stop rolling over maturing performing loans",
+          "key": "renewal",
+          "standalone_lcr_impact_pp": 1.7606877590732095,
+          "standalone_nsfr_impact_pp": 0.1972270694071243,
+          "cumulative_lcr": 1.0965020565411894,
+          "cumulative_nsfr": 1.066147876467954,
+          "liquidity_raised_idr_bn": 0.0,
+          "hqla_change_idr_bn": 0.0,
+          "counted_inflows_change_idr_bn": 5240.785600000003,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": -2620.3928000000305
+        },
+        {
+          "action": "TD Valas mobilisation",
+          "key": "td",
+          "standalone_lcr_impact_pp": 9.141036582670647,
+          "standalone_nsfr_impact_pp": 1.0589462992977916,
+          "cumulative_lcr": 1.1893958184798048,
+          "cumulative_nsfr": 1.0767569652514628,
+          "liquidity_raised_idr_bn": 30000.0,
+          "hqla_change_idr_bn": 30000.0,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 15000.0,
+          "rsf_change_idr_bn": 0.0
+        }
+      ],
+      "post_action_lcr": 1.1893958184798048,
+      "post_action_nsfr": 1.0767569652514628,
+      "pre_action_hqla_shortfall_to_100pct_idr_bn": 0.0,
+      "post_action_hqla_shortfall_to_100pct_idr_bn": 0.0
+    },
+    "D. Combined (B and C)": {
+      "scenario": "D. Combined (B and C)",
+      "pre_action_lcr": 0.9102718705863204,
+      "pre_action_nsfr": 1.0322646231455794,
+      "actions": [
+        {
+          "action": "Term repo of SBN with BI / interbank",
+          "key": "repo",
+          "standalone_lcr_impact_pp": -0.5021287206121827,
+          "standalone_nsfr_impact_pp": 0.0,
+          "cumulative_lcr": 0.9052505833801986,
+          "cumulative_nsfr": 1.0322646231455794,
+          "liquidity_raised_idr_bn": 37320.20362341931,
+          "hqla_change_idr_bn": -1964.2212433378445,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": 0.0
+        },
+        {
+          "action": "Stop rolling over maturing performing loans",
+          "key": "renewal",
+          "standalone_lcr_impact_pp": 1.2360895246967263,
+          "standalone_nsfr_impact_pp": 0.19131290491065656,
+          "cumulative_lcr": 0.9175432928387599,
+          "cumulative_nsfr": 1.034177752194686,
+          "liquidity_raised_idr_bn": 0.0,
+          "hqla_change_idr_bn": 0.0,
+          "counted_inflows_change_idr_bn": 5240.785600000003,
+          "asf_change_idr_bn": 0.0,
+          "rsf_change_idr_bn": -2620.3928000000305
+        },
+        {
+          "action": "TD Valas mobilisation",
+          "key": "td",
+          "standalone_lcr_impact_pp": 7.669126718519193,
+          "standalone_nsfr_impact_pp": 1.0589462992978138,
+          "cumulative_lcr": 0.9952759771551027,
+          "cumulative_nsfr": 1.0447868409781949,
+          "liquidity_raised_idr_bn": 30000.0,
+          "hqla_change_idr_bn": 30000.0,
+          "counted_inflows_change_idr_bn": 0.0,
+          "asf_change_idr_bn": 15000.0,
+          "rsf_change_idr_bn": 0.0
+        }
+      ],
+      "post_action_lcr": 0.9952759771551027,
+      "post_action_nsfr": 1.0447868409781949,
+      "pre_action_hqla_shortfall_to_100pct_idr_bn": 35099.74448472989,
+      "post_action_hqla_shortfall_to_100pct_idr_bn": 1823.1801280677319
+    }
+  },
+  "reported_vs_model": {
+    "lcr": {
+      "model": 1.2577339387180875,
+      "disclosed": 1.2577,
+      "difference_pp": 0.0033938718087433983
+    },
+    "nsfr": {
+      "model": 1.0882387512149885,
+      "disclosed": 1.0881999999999998,
+      "difference_pp": 0.0038751214988641536
+    },
+    "consolidated_disclosed": {
+      "lcr": 1.274,
+      "nsfr": 1.0839
+    }
+  },
+  "calibration": {
+    "lcr_envelope_lowest": 0.5118451196228502,
+    "lcr_envelope_highest": 3.818673007512665,
+    "share_of_weighted_outflows_independently_reproduced": 0.5126257598899383,
+    "rate_check": [
+      {
+        "code": "3a_retail_stable",
+        "implied_rate_dec": 0.05000000080084371,
+        "statutory_min": 0.05,
+        "statutory_max": 0.05,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "3b_retail_less_stable",
+        "implied_rate_dec": 0.099999998130588,
+        "statutory_min": 0.1,
+        "statutory_max": 0.1,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "4a_corp_operational",
+        "implied_rate_dec": 0.23814022912423313,
+        "statutory_min": 0.05,
+        "statutory_max": 0.25,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "4b_corp_non_operational",
+        "implied_rate_dec": 0.5038121526235924,
+        "statutory_min": 0.2,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "4c_unsecured_debt",
+        "implied_rate_dec": 1.0,
+        "statutory_min": 1.0,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "6a_derivatives",
+        "implied_rate_dec": 1.0,
+        "statutory_min": 1.0,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "6d_credit_liquidity_facilities",
+        "implied_rate_dec": 0.11912865690659821,
+        "statutory_min": 0.05,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "6f_contingent_funding",
+        "implied_rate_dec": 0.030202123775737385,
+        "statutory_min": 0.0,
+        "statutory_max": 0.5,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "6g_other_contractual_outflows",
+        "implied_rate_dec": 1.0,
+        "statutory_min": 1.0,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "8_secured_lending_inflow",
+        "implied_rate_dec": 0.0,
+        "statutory_min": 0.0,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "9_performing_inflow",
+        "implied_rate_dec": 0.5871917556591938,
+        "statutory_min": 0.5,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      },
+      {
+        "code": "10_other_inflow",
+        "implied_rate_dec": 1.0,
+        "statutory_min": 0.5,
+        "statutory_max": 1.0,
+        "inside_statutory_range": true
+      }
+    ],
+    "nsfr_rsf_share_rebuilt_from_factors": 0.8840243064895711,
+    "nsfr_without_fi_cb_back_solve": 1.1380503458138045,
+    "derived_fi_cb_funding_lt_6m": 141116.489,
+    "hqla_residual_sensitivity": {
+      "L2A": {
+        "hqla_total_post_cap": 364113.242,
+        "adjustment_15pct_cap": 0.0,
+        "adjustment_40pct_cap": 0.0,
+        "lcr": 1.2577339387180875
+      },
+      "L2B": {
+        "hqla_total_post_cap": 331685.74503600004,
+        "adjustment_15pct_cap": 32427.496964000005,
+        "adjustment_40pct_cap": 0.0,
+        "lcr": 1.1457216338228415
+      }
+    },
+    "hqla_composition_consolidated": {
+      "government_securities_share_dec": 0.4413,
+      "bi_placements_share_dec": 0.333,
+      "residual_share_dec": 0.2257,
+      "note": "Shares of consolidated HQLA (Rp 390.46 T), LCR report Q3 2026, qualitative assessment point 3. The residual (cash and any other securities) is not split by HQLA level in the disclosure."
+    },
+    "balance_sheet": {
+      "total_assets": 2588298.318,
+      "deposits_total": 1804610.0829999999
+    }
+  },
+  "assumptions_illustrative": {
+    "banner": "Illustrative stress and contingency-funding assumptions; not sourced facts.",
+    "file": "data/processed/stress_assumptions_illustrative.yaml",
+    "scenarios": [
+      {
+        "name": "A. Regulatory baseline",
+        "top20_share_of_corp_deposits_dec": 0.0,
+        "top20_withdrawal_dec": 0.0,
+        "sbn_mtm_haircut_dec": 0.0,
+        "retail_runoff_multiplier": 1.0,
+        "facility_runoff_multiplier": 1.0,
+        "daily_decay_rho": 0.97
+      },
+      {
+        "name": "B. Top-20 corporate depositor withdrawal",
+        "top20_share_of_corp_deposits_dec": 0.1,
+        "top20_withdrawal_dec": 1.0,
+        "sbn_mtm_haircut_dec": 0.0,
+        "retail_runoff_multiplier": 1.0,
+        "facility_runoff_multiplier": 1.0,
+        "daily_decay_rho": 0.85
+      },
+      {
+        "name": "C. Market-wide: SBN haircut widening and higher retail run-off",
+        "top20_share_of_corp_deposits_dec": 0.0,
+        "top20_withdrawal_dec": 0.0,
+        "sbn_mtm_haircut_dec": 0.05,
+        "retail_runoff_multiplier": 2.0,
+        "facility_runoff_multiplier": 1.5,
+        "daily_decay_rho": 0.93
+      },
+      {
+        "name": "D. Combined (B and C)",
+        "top20_share_of_corp_deposits_dec": 0.1,
+        "top20_withdrawal_dec": 1.0,
+        "sbn_mtm_haircut_dec": 0.05,
+        "retail_runoff_multiplier": 2.0,
+        "facility_runoff_multiplier": 1.5,
+        "daily_decay_rho": 0.85
+      }
+    ],
+    "cfp": {
+      "repo_share_of_sbn_holdings_dec": 0.25,
+      "repo_haircut_dec": 0.05,
+      "loan_renewal_cut_share_dec": 0.2,
+      "td_valas_mobilisation_idr_bn": 30000.0,
+      "td_valas_tenor": "6m_to_1y"
+    }
+  }
+}

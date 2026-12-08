@@ -1,0 +1,14 @@
+# Regulatory minima / thresholds only. Each carries its citation; values trace to SOURCES.md
+# rows R1-R3 (which point at the upstream repos' regulatory rows).
+lcr_min:
+  value_dec: 1.00
+  citation: "POJK 42/POJK.03/2015 Pasal 2(4) (LCR minimum 100%), as amended by POJK 19/2024"
+  sources_row: R1
+nsfr_min:
+  value_dec: 1.00
+  citation: "POJK 50/POJK.03/2017 Pasal 2(4) (NSFR minimum 100%), as amended by POJK 20/2024"
+  sources_row: R2
+eve_outlier_pct_tier1:
+  value_dec: 0.15
+  citation: "SEOJK 12/SEOJK.03/2018 Bagian IV.2 (outlier test: max dEVE above 15% of Tier 1); BCBS SRP31.119"
+  sources_row: R3

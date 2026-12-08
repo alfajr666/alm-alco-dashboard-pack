@@ -1,0 +1,11 @@
+# ILLUSTRATIVE INTERNAL LIMITS. Not regulatory, not any bank's real limit. They exist so the
+# RAG layer has an amber band; every one is labelled "illustrative internal limit" in the pack.
+ldr_max_amber_dec: 0.92
+ldr_max_red_dec: 0.94
+lcr_amber_below_dec: 1.10
+nsfr_amber_below_dec: 1.05
+eve_amber_above_pct_tier1_dec: 0.10
+nii_loss_amber_above_pct_nii_dec: 0.025
+nii_loss_red_above_pct_nii_dec: 0.05
+ftp_margin_red_below_bps: 100.0
+ftp_margin_amber_below_bps: 125.0

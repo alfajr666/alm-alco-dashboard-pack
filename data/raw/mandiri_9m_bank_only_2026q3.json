@@ -1,0 +1,13 @@
+{
+  "_provenance": "Transcribed (IDR million, as printed) from Bank Mandiri's Q3 2026 financial publication, Individual (bank-only) columns, read through WebFetch on 2026-12-08. See SOURCES.md rows M1-M3.",
+  "bank": "PT Bank Mandiri (Persero) Tbk",
+  "basis": "bank_only",
+  "unit": "IDR mn as printed",
+  "periods": {
+    "9M2025": {"as_of": "2025-09-30", "interest_income_idr_mn": 90836418, "interest_expense_idr_mn": 33208903, "net_interest_income_idr_mn": 57627515, "nim_pct": 4.59, "ldr_pct": 92.55},
+    "9M2026": {"as_of": "2026-09-30", "interest_income_idr_mn": 97270028, "interest_expense_idr_mn": 36070277, "net_interest_income_idr_mn": 61199751, "nim_pct": 4.21, "ldr_pct": 91.20}
+  },
+  "months_in_period": 9,
+  "nim_definition_note": "NIM as printed in the ratio table (2 decimals). Ratio-table column mapping is positional; the 2026 and 2025 columns were cross-checked against other ratios in the same table that independent press reports quote (gross NPL 0.98%/1.03%, CIR 36.08%/43.05% vs 36.1%/43%, CAR 18.39%, ROE 23.62%, LDR 91.20% which also appears in the alm-basel3-liquidity-engine SOURCES).",
+  "not_available": ["interest income by earning-asset class", "interest expense by funding class", "average or period-end balances at 2025-09-30 by class", "average earning assets (implied from NIM instead)"]
+}

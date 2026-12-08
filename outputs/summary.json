@@ -1,0 +1,725 @@
+{
+  "project": "alm-alco-dashboard-pack",
+  "as_of": "2026-11-30",
+  "generated_at": "2026-12-08T03:44:32+00:00",
+  "units": {
+    "idr": "IDR bn",
+    "usd": "USD mn",
+    "rates": "decimal"
+  },
+  "data_gaps": [
+    "GAP-P4-01: Mandiri interest income by earning-asset class (loans/securities/placements) and interest expense by funding class (CASA/time deposits/borrowings) are not in the Q3 2026 publication read; the rate/volume split is at total earning-asset level and the mix effect is not identifiable.",
+    "GAP-P4-02: Mandiri average (or 2025-09-30) balances by class were not retrievable; average earning assets are implied from disclosed NII and NIM (NIM printed to two decimals).",
+    "GAP-P4-03: The 2026-09-30 balance-sheet column order in the retrieved Mandiri PDF text was ambiguous, so no balance-sheet line is used in this pack; LDR, NIM, interest income and expense are used because they were cross-checked.",
+    "GAP-P4-04: The three upstream engines are calibrated to different banks (FTP: no single bank, IRRBB: BCA, liquidity: Mandiri); no like-for-like single-bank KPI set exists.",
+    "GAP-P4-05: dNII is expressed against BCA's disclosed projected income (2026-06-30); the P2 summary does not carry that denominator, so it is read from P2's vendored raw BCA table.",
+    "upstream ftp: GAP-01: 1M money-market tenor not retrieved; curve starts at 3M (SRBI).",
+    "upstream ftp: GAP-02: 3M node is a BI SRBI secondary-market yield whose column label was ambiguous in the retrieved text; 6M node is the 20 Nov 2026 SRBI auction yield.",
+    "upstream ftp: GAP-03: bank term-funding spreads are ILLUSTRATIVE (data/processed/illustrative_funding_spreads.csv); the TLP level is not a disclosed figure.",
+    "upstream ftp: GAP-04: IndONIA on or before 2026-11-30 not found; post-cutoff (4 Dec 2026) fixing used.",
+    "upstream ftp: GAP-05: BCA cost of funds / loan yield and BMRI/BBCA deposit rates by tenor not retrieved; BI industry rates (Aug 2026) used as customer-rate proxies.",
+    "upstream ftp: GAP-06: IGSYC taken from a broker reproduction (BCA Sekuritas), not from PHEI directly.",
+    "upstream ftp: GAP-07: BMRI NIM 3.9% (3Q26, broker note) and 4.43% (9M26, press) differ in basis; neither feeds the engine.",
+    "upstream irrbb: BCA's latest IRRBB disclosure is as of 2026-06-30 (consolidated IRRBB is semiannual); the balance sheet and Tier 1 are 2026-09-30. The calibration and comparison mix the two dates.",
+    "upstream irrbb: IDR short-end nodes (3M, 6M) are SRBI yields used as money-market proxies; the 6M node is the 2026-11-20 auction (not 2026-11-30). 1Y-30Y par yields are a secondary reprint of the PHEI IGSYC curve at the 2026-11-30 close.",
+    "upstream irrbb: Currency split of placements, current accounts and the USD funding gap is not disclosed; the USD liquid pool is a derived plug.",
+    "upstream irrbb: No securities maturity ladder, retail/wholesale deposit split or hedge book was retrievable; three behavioural parameters per currency are fitted to BCA's disclosed IRRBB (docs/DECISIONS.md).",
+    "upstream irrbb: IndONIA at 2026-11-30 was not published on the BI page retrieved; not needed by the engine.",
+    "upstream liq: BRI (BBRI) Q3 2026 LCR/NSFR template not retrievable; calibration uses Bank Mandiri only.",
+    "upstream liq: Bank Mandiri top-20 depositor concentration not disclosed; stress share is an illustrative assumption.",
+    "upstream liq: Disclosed HQLA is not split by Level 1/2A/2B; engine treats it as Level 1 (see DECISIONS).",
+    "upstream liq: Bank Indonesia repo haircut not retrieved; CFP repo haircut is an illustrative assumption.",
+    "upstream liq: Final Lampiran I of POJK 42/2015 (cap formula) and POJK 50/2017 (factor tables) not extractable; BCBS text and OJK draft annex used, factors verified against Mandiri's weighted columns.",
+    "upstream liq: Stress scenario shocks, daily outflow profile and CFP sizes are illustrative assumptions."
+  ],
+  "banner": "Illustrative scenario. Bank Nusantara Sejahtera is a composite fictional bank. Its metrics come from three separately calibrated engines (FTP: market data and Mandiri/BCA-scale proxies; IRRBB: BCA; liquidity: Mandiri bank-only). They are not one bank's real figures. The bank, its committee and its characters are fictional.",
+  "upstream": {
+    "ftp": {
+      "repo": "alm-yield-curve-ftp",
+      "file": "data/raw/upstream/alm-yield-curve-ftp_summary.json",
+      "sha256": "0ff223bc89d2d4f0ba39bbc51cc8e15b38a68c4f27705baa66c66b0826f35e8a",
+      "generated_at": "2026-12-08T03:12:12+00:00",
+      "calibration_bank": "No single bank: SBN curve 2026-11-30; Mandiri/BCA-scale proxies (secondary); TLP illustrative",
+      "as_of_position": "2026-11-30"
+    },
+    "irrbb": {
+      "repo": "alm-irrbb-repricing-engine",
+      "file": "data/raw/upstream/alm-irrbb-repricing-engine_summary.json",
+      "sha256": "4e7aa00074f2d87b8675baddd9990c63083f71e3aca92dc4f0c132f18529d58f",
+      "generated_at": "2026-12-08T03:27:33+00:00",
+      "calibration_bank": "BCA consolidated (IRRBB table 2026-06-30; book and Tier 1 2026-09-30)",
+      "as_of_position": "2026-09-30"
+    },
+    "liq": {
+      "repo": "alm-basel3-liquidity-engine",
+      "file": "data/raw/upstream/alm-basel3-liquidity-engine_summary.json",
+      "sha256": "252afd5f5fe5605095e014f8f1a04a3594c70cf4f75f763d54955d9f15514bb2",
+      "generated_at": "2026-12-08T03:12:45+00:00",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of_position": "2026-09-30"
+    }
+  },
+  "kpis": [
+    {
+      "id": "ldr",
+      "group": "Base position",
+      "label": "Loan-to-deposit ratio (LDR)",
+      "unit": "pct",
+      "value": 0.912,
+      "status": "GREEN",
+      "limit_text": "Max 94% red, above 92% amber (illustrative internal limit; no regulatory LDR minimum or maximum is applied here)",
+      "limit_type": "illustrative internal limit",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "data/raw/mandiri_9m_bank_only_2026q3.json (SOURCES M3)",
+      "source_ref": null,
+      "derived_formula": "ldr_pct / 100",
+      "display": "91.20%"
+    },
+    {
+      "id": "lcr",
+      "group": "Base position",
+      "label": "Liquidity Coverage Ratio (LCR)",
+      "unit": "pct",
+      "value": 1.2577339387180875,
+      "status": "GREEN",
+      "limit_text": "Min 100% (POJK 42/POJK.03/2015 Pasal 2(4) (LCR minimum 100%), as amended by POJK 19/2024); amber below 110% (illustrative internal limit)",
+      "limit_type": "regulatory",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "alm-basel3-liquidity-engine_summary.json",
+      "source_ref": "liq:lcr/lcr",
+      "derived_formula": null,
+      "display": "125.77%"
+    },
+    {
+      "id": "nsfr",
+      "group": "Base position",
+      "label": "Net Stable Funding Ratio (NSFR)",
+      "unit": "pct",
+      "value": 1.0882387512149885,
+      "status": "GREEN",
+      "limit_text": "Min 100% (POJK 50/POJK.03/2017 Pasal 2(4) (NSFR minimum 100%), as amended by POJK 20/2024); amber below 105% (illustrative internal limit)",
+      "limit_type": "regulatory",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "alm-basel3-liquidity-engine_summary.json",
+      "source_ref": "liq:nsfr/nsfr",
+      "derived_formula": null,
+      "display": "108.82%"
+    },
+    {
+      "id": "eve_worst",
+      "group": "Base position",
+      "label": "Worst dEVE / Tier 1 (six scenarios, loss-positive)",
+      "unit": "pct",
+      "value": 0.046646318777402225,
+      "status": "GREEN",
+      "limit_text": "Outlier above 15% of Tier 1 (SEOJK 12/SEOJK.03/2018 Bagian IV.2 (outlier test: max dEVE above 15% of Tier 1); BCBS SRP31.119); amber above 10% (illustrative internal limit)",
+      "limit_type": "regulatory",
+      "calibration_bank": "BCA consolidated (IRRBB table 2026-06-30; book and Tier 1 2026-09-30)",
+      "as_of": "2026-09-30",
+      "source": "alm-irrbb-repricing-engine_summary.json",
+      "source_ref": "irrbb:delta_eve_worst/pct_of_tier1",
+      "derived_formula": null,
+      "display": "4.66%"
+    },
+    {
+      "id": "nii_worst",
+      "group": "Base position",
+      "label": "Worst 12m dNII / projected NII (parallel shocks, loss-positive)",
+      "unit": "pct",
+      "value": 0.02380913639740194,
+      "status": "GREEN",
+      "limit_text": "Red above 5.0%, amber above 2.5% of NII (illustrative internal limit; no regulatory dNII limit exists under SEOJK 12/2018)",
+      "limit_type": "illustrative internal limit",
+      "calibration_bank": "BCA consolidated (IRRBB table 2026-06-30; book and Tier 1 2026-09-30)",
+      "as_of": "2026-09-30",
+      "source": "alm-irrbb-repricing-engine_summary.json + data/raw/bca_irrbb_nii_base_2026h1.json",
+      "source_ref": "irrbb:delta_nii_worst/loss_idr_bn",
+      "derived_formula": "delta_nii_worst.loss_idr_bn / (BCA projected income 2026-06-30, IDR bn)",
+      "display": "2.38%"
+    },
+    {
+      "id": "ftp_corp_margin",
+      "group": "Base position",
+      "label": "FTP margin, Corporate Banking, case loan (matched)",
+      "unit": "bps",
+      "value": 107.76893028187226,
+      "status": "AMBER",
+      "limit_text": "Hurdle 100 bp red below, 125 bp amber below (illustrative internal limit)",
+      "limit_type": "illustrative internal limit",
+      "calibration_bank": "No single bank: SBN curve 2026-11-30; Mandiri/BCA-scale proxies (secondary); TLP illustrative",
+      "as_of": "2026-11-30",
+      "source": "alm-yield-curve-ftp_summary.json",
+      "source_ref": "ftp:highlights/case_matched_margin_bps",
+      "derived_formula": null,
+      "display": "107.8 bp"
+    },
+    {
+      "id": "ftp_treasury_carry",
+      "group": "Base position",
+      "label": "FTP carry, Treasury, same loan (matched)",
+      "unit": "bps",
+      "value": 105.4872479378574,
+      "status": "INFO",
+      "calibration_bank": "No single bank: SBN curve 2026-11-30; Mandiri/BCA-scale proxies (secondary); TLP illustrative",
+      "as_of": "2026-11-30",
+      "source": "alm-yield-curve-ftp_summary.json",
+      "source_ref": "ftp:highlights/case_treasury_carry_bps_matched",
+      "limit_text": "No limit set (information only)",
+      "limit_type": null,
+      "derived_formula": null,
+      "display": "105.5 bp"
+    },
+    {
+      "id": "stress_lcr_pre",
+      "group": "Stress and what-if",
+      "label": "Combined stress LCR (B and C), before actions",
+      "unit": "pct",
+      "value": 0.9102718705863204,
+      "status": "RED",
+      "limit_text": "Min 100% (POJK 42/POJK.03/2015 Pasal 2(4) (LCR minimum 100%), as amended by POJK 19/2024); stress reading, not a breach test",
+      "limit_type": "regulatory",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "alm-basel3-liquidity-engine_summary.json",
+      "source_ref": "liq:cfp_actions/D. Combined (B and C)/pre_action_lcr",
+      "derived_formula": null,
+      "display": "91.03%"
+    },
+    {
+      "id": "stress_lcr_post",
+      "group": "Stress and what-if",
+      "label": "Combined stress LCR (B and C), after three actions",
+      "unit": "pct",
+      "value": 0.9952759771551027,
+      "status": "RED",
+      "limit_text": "Min 100% (POJK 42/POJK.03/2015 Pasal 2(4) (LCR minimum 100%), as amended by POJK 19/2024); stress reading, not a breach test",
+      "limit_type": "regulatory",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "alm-basel3-liquidity-engine_summary.json",
+      "source_ref": "liq:cfp_actions/D. Combined (B and C)/post_action_lcr",
+      "derived_formula": null,
+      "display": "99.53%"
+    },
+    {
+      "id": "stress_residual",
+      "group": "Stress and what-if",
+      "label": "Residual HQLA shortfall to the LCR minimum after actions",
+      "unit": "idr_bn",
+      "value": 1823.1801280677319,
+      "status": "RED",
+      "limit_text": "Zero shortfall vs POJK 42/POJK.03/2015 Pasal 2(4) (LCR minimum 100%), as amended by POJK 19/2024",
+      "limit_type": "regulatory",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "alm-basel3-liquidity-engine_summary.json",
+      "source_ref": "liq:cfp_actions/D. Combined (B and C)/post_action_hqla_shortfall_to_100pct_idr_bn",
+      "derived_formula": null,
+      "display": "IDR 1,823.2 bn"
+    },
+    {
+      "id": "case_eve_before",
+      "group": "Stress and what-if",
+      "label": "Case bank worst dEVE / Tier 1 in hike scenario, before actions",
+      "unit": "pct",
+      "value": 0.17154044436838742,
+      "status": "RED",
+      "limit_text": "Outlier above 15% of Tier 1 (SEOJK 12/SEOJK.03/2018 Bagian IV.2 (outlier test: max dEVE above 15% of Tier 1); BCBS SRP31.119)",
+      "limit_type": "regulatory",
+      "calibration_bank": "Bank Nusantara Sejahtera (fictional): scaled-down BCA book in the P2 engine",
+      "as_of": "2026-09-30",
+      "source": "alm-irrbb-repricing-engine_summary.json",
+      "source_ref": "irrbb:case_40bps/before/worst_loss_pct_tier1",
+      "derived_formula": null,
+      "display": "17.15%"
+    },
+    {
+      "id": "case_eve_after",
+      "group": "Stress and what-if",
+      "label": "Case bank worst dEVE / Tier 1, after swap and conversion",
+      "unit": "pct",
+      "value": 0.06435498217713376,
+      "status": "GREEN",
+      "limit_text": "Outlier above 15% of Tier 1 (SEOJK 12/SEOJK.03/2018 Bagian IV.2 (outlier test: max dEVE above 15% of Tier 1); BCBS SRP31.119)",
+      "limit_type": "regulatory",
+      "calibration_bank": "Bank Nusantara Sejahtera (fictional): scaled-down BCA book in the P2 engine",
+      "as_of": "2026-09-30",
+      "source": "alm-irrbb-repricing-engine_summary.json",
+      "source_ref": "irrbb:case_40bps/after_both/worst_loss_pct_tier1",
+      "derived_formula": null,
+      "display": "6.44%"
+    },
+    {
+      "id": "case_nim_before",
+      "group": "Stress and what-if",
+      "label": "Case bank NIM change in the hike scenario, before actions",
+      "unit": "bps",
+      "value": -40.00603687909938,
+      "status": "INFO",
+      "calibration_bank": "Bank Nusantara Sejahtera (fictional): scaled-down BCA book in the P2 engine",
+      "as_of": "2026-09-30",
+      "source": "alm-irrbb-repricing-engine_summary.json",
+      "source_ref": "irrbb:case_40bps/before/nim_change_bps",
+      "limit_text": "No limit set (information only)",
+      "limit_type": null,
+      "derived_formula": null,
+      "display": "-40.0 bp"
+    },
+    {
+      "id": "case_nim_after",
+      "group": "Stress and what-if",
+      "label": "Case bank NIM change in the hike scenario, after swap and conversion",
+      "unit": "bps",
+      "value": -3.0926244615876994,
+      "status": "INFO",
+      "calibration_bank": "Bank Nusantara Sejahtera (fictional): scaled-down BCA book in the P2 engine",
+      "as_of": "2026-09-30",
+      "source": "alm-irrbb-repricing-engine_summary.json",
+      "source_ref": "irrbb:case_40bps/after_both/nim_change_bps",
+      "limit_text": "No limit set (information only)",
+      "limit_type": null,
+      "derived_formula": null,
+      "display": "-3.1 bp"
+    },
+    {
+      "id": "nim_9m26",
+      "group": "Realised margin",
+      "label": "NIM 9M26",
+      "unit": "pct",
+      "value": 0.0421,
+      "status": "INFO",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "data/raw/mandiri_9m_bank_only_2026q3.json (SOURCES M2)",
+      "source_ref": null,
+      "derived_formula": "nim_pct / 100",
+      "limit_text": "No limit set (information only)",
+      "limit_type": null,
+      "display": "4.21%"
+    },
+    {
+      "id": "nim_change",
+      "group": "Realised margin",
+      "label": "NIM change 9M25 to 9M26",
+      "unit": "bps",
+      "value": -38.000000000000114,
+      "status": "INFO",
+      "calibration_bank": "Mandiri bank-only",
+      "as_of": "2026-09-30",
+      "source": "attribution.nim_bridge",
+      "source_ref": null,
+      "derived_formula": "(NIM 9M26 - NIM 9M25) in bp",
+      "limit_text": "No limit set (information only)",
+      "limit_type": null,
+      "display": "-38.0 bp"
+    }
+  ],
+  "kpi_counts": {
+    "RED": 4,
+    "AMBER": 1,
+    "GREEN": 6,
+    "total": 11
+  },
+  "attribution": {
+    "bank": "PT Bank Mandiri (Persero) Tbk",
+    "basis": "bank_only",
+    "period": {
+      "p0": "2025-09-30",
+      "p1": "2026-09-30",
+      "months": 9
+    },
+    "method": "average earning assets implied from NII and NIM; rate/volume at total level",
+    "decomposition": {
+      "convention": "separate",
+      "avg_earning_assets_idr_bn": {
+        "p0": 1674001.8881626725,
+        "p1": 1938234.3942992873
+      },
+      "asset_yield_dec": {
+        "p0": 0.07235070931307727,
+        "p1": 0.06691315098324502
+      },
+      "funding_cost_on_ea_dec": {
+        "p0": 0.026450709313077265,
+        "p1": 0.024813150983245016
+      },
+      "assets_leg": {
+        "volume": 14338.056931917094,
+        "rate": -6826.862183350396,
+        "cross": -1077.5847485667016,
+        "total": 6433.609999999996
+      },
+      "liabilities_leg": {
+        "volume": -5241.852908164128,
+        "rate": 2055.956802086776,
+        "cross": 324.52210607734884,
+        "total": -2861.3740000000034
+      },
+      "net": {
+        "volume": 9096.204023752965,
+        "rate": -4770.905381263619,
+        "cross": -753.0626424893528,
+        "total": 3572.2359999999926,
+        "mix": 0.0,
+        "nii_change": 3572.235999999997,
+        "residual": 3.637978807091713e-12
+      },
+      "nii": {
+        "p0": 57627.515,
+        "p1": 61199.751,
+        "change": 3572.235999999997
+      }
+    },
+    "nim_bridge": {
+      "steps": [
+        {
+          "label": "NIM 9M25",
+          "bps": 459.0000000000001,
+          "kind": "total"
+        },
+        {
+          "label": "Asset yield",
+          "bps": -54.37558329832254,
+          "kind": "delta"
+        },
+        {
+          "label": "Funding cost",
+          "bps": 16.37558329832249,
+          "kind": "delta"
+        },
+        {
+          "label": "NIM 9M26",
+          "bps": 421.0,
+          "kind": "total"
+        }
+      ],
+      "nim_change_bps": -38.000000000000114,
+      "residual_bps": -6.394884621840902e-14
+    },
+    "net_effects_by_convention": {
+      "separate": {
+        "volume": 9096.204023752965,
+        "rate": -4770.905381263619,
+        "cross": -753.0626424893528,
+        "total": 3572.2359999999926,
+        "mix": 0.0,
+        "nii_change": 3572.235999999997,
+        "residual": 3.637978807091713e-12
+      },
+      "to_rate": {
+        "volume": 9096.204023752965,
+        "rate": -5523.968023752973,
+        "cross": 0.0,
+        "total": 3572.2359999999926,
+        "mix": 0.0,
+        "nii_change": 3572.235999999997,
+        "residual": 4.547473508864641e-12
+      },
+      "to_volume": {
+        "volume": 8343.141381263613,
+        "rate": -4770.905381263619,
+        "cross": 0.0,
+        "total": 3572.235999999993,
+        "mix": 0.0,
+        "nii_change": 3572.235999999997,
+        "residual": 3.637978807091713e-12
+      },
+      "midpoint": {
+        "volume": 8719.672702508291,
+        "rate": -5147.436702508296,
+        "cross": 0.0,
+        "total": 3572.235999999994,
+        "mix": 0.0,
+        "nii_change": 3572.235999999997,
+        "residual": 1.8189894035458565e-12
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "title": "Move to matched-maturity FTP for term loans",
+      "owner": "CFO, with Head of Treasury",
+      "area": "FTP",
+      "cost": [
+        {
+          "label": "First-year margin reclassified from Corporate Banking to Treasury",
+          "ref": "ftp:highlights/pooled_vs_matched_origination_reclass_bn",
+          "value": 138.05776742953194,
+          "display": "IDR 138 bn"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "Corporate Banking margin on the case loan, pooled",
+          "ref": "ftp:highlights/case_pooled_margin_bps",
+          "value": 660.0,
+          "display": "660.0 bp"
+        },
+        {
+          "label": "Corporate Banking margin, matched",
+          "ref": "ftp:highlights/case_matched_margin_bps",
+          "value": 107.76893028187226,
+          "display": "107.8 bp"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Hedge the case loan with a pay-fixed swap matched to its duration",
+      "owner": "Head of Treasury",
+      "area": "FTP",
+      "cost": [
+        {
+          "label": "Annual carry (government par rate as swap proxy)",
+          "ref": "ftp:case_study/hedge/annual_carry_cost_idr_bn",
+          "value": 15.39103792544981,
+          "display": "IDR 15 bn per year"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "Bank-total year-1 change in the BI-Rate shock case (unhedged)",
+          "ref": "ftp:highlights/plus50_bank_total_change_bn",
+          "value": -12.571236174371975,
+          "display": "-IDR 13 bn"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Execute the selected pay-fixed swap against the hike scenario",
+      "owner": "Head of Treasury",
+      "area": "IRRBB",
+      "cost": [
+        {
+          "label": "Annual carry",
+          "ref": "irrbb:case_40bps/irs_choice/carry_cost_idr_bn_per_year",
+          "value": 645.0463550497649,
+          "display": "IDR 645 bn per year"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "Worst dEVE, % of Tier 1: before",
+          "ref": "irrbb:case_40bps/before/worst_loss_pct_tier1",
+          "value": 0.17154044436838742,
+          "display": "17.15%"
+        },
+        {
+          "label": "Worst dEVE, % of Tier 1: after swap",
+          "ref": "irrbb:case_40bps/after_irs/worst_loss_pct_tier1",
+          "value": 0.05572790133351626,
+          "display": "5.57%"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "Convert part of the fixed-rate loan book to floating",
+      "owner": "Head of Corporate Banking",
+      "area": "IRRBB",
+      "cost": [
+        {
+          "label": "Annual concession on converted notional",
+          "ref": "irrbb:case_40bps/conversion/concession_cost_idr_bn_per_year",
+          "value": 97.65151495470005,
+          "display": "IDR 98 bn per year"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "NIM change in the hike scenario: before",
+          "ref": "irrbb:case_40bps/before/nim_change_bps",
+          "value": -40.00603687909938,
+          "display": "-40.0 bp"
+        },
+        {
+          "label": "NIM change in the hike scenario: after swap and conversion",
+          "ref": "irrbb:case_40bps/after_both/nim_change_bps",
+          "value": -3.0926244615876994,
+          "display": "-3.1 bp"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "Approve the combined hedge and concession premium",
+      "owner": "CFO",
+      "area": "IRRBB",
+      "cost": [
+        {
+          "label": "Combined annual cost, before tax",
+          "ref": "irrbb:case_40bps/hedge_cost_total_idr_bn_per_year",
+          "value": 742.6978700044649,
+          "display": "IDR 743 bn per year"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "twelve-month NII loss in the hike scenario: before",
+          "ref": "irrbb:case_40bps/before/nii_hike_idr_bn",
+          "value": -1653.7873195892462,
+          "display": "-IDR 1,654 bn"
+        },
+        {
+          "label": "twelve-month NII loss in the hike scenario: after both",
+          "ref": "irrbb:case_40bps/after_both/nii_hike_idr_bn",
+          "value": -127.84428345856176,
+          "display": "-IDR 128 bn"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "title": "Pre-arrange and test the SBN term-repo line",
+      "owner": "Head of Treasury",
+      "area": "Liquidity",
+      "cost": [
+        {
+          "label": "HQLA given up when drawn (combined stress)",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/0/hqla_change_idr_bn",
+          "value": -1964.2212433378445,
+          "display": "-IDR 1,964 bn"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "Cash raised",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/0/liquidity_raised_idr_bn",
+          "value": 37320.20362341931,
+          "display": "IDR 37,320 bn"
+        },
+        {
+          "label": "LCR effect, standalone",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/0/standalone_lcr_impact_pp",
+          "value": -0.5021287206121827,
+          "display": "-0.50 pp"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "title": "Launch the TD Valas mobilisation programme",
+      "owner": "Head of Treasury, with Head of Corporate Banking",
+      "area": "Liquidity",
+      "cost": [
+        {
+          "label": "Funding premium over existing deposits",
+          "ref": null,
+          "value": null,
+          "display": "not priced by the upstream engine"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "HQLA added",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/2/hqla_change_idr_bn",
+          "value": 30000.0,
+          "display": "IDR 30,000 bn"
+        },
+        {
+          "label": "LCR effect, standalone",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/2/standalone_lcr_impact_pp",
+          "value": 7.669126718519193,
+          "display": "+7.67 pp"
+        },
+        {
+          "label": "NSFR effect, standalone",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/2/standalone_nsfr_impact_pp",
+          "value": 1.0589462992978138,
+          "display": "+1.06 pp"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "title": "Tighten renewal of maturing performing loans (committed facilities excluded)",
+      "owner": "Head of Corporate Banking",
+      "area": "Liquidity",
+      "cost": [
+        {
+          "label": "Lending volume forgone",
+          "ref": null,
+          "value": null,
+          "display": "not priced by the upstream engine"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "Additional counted inflows",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/1/counted_inflows_change_idr_bn",
+          "value": 5240.785600000003,
+          "display": "IDR 5,241 bn"
+        },
+        {
+          "label": "LCR effect, standalone",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/actions/1/standalone_lcr_impact_pp",
+          "value": 1.2360895246967263,
+          "display": "+1.24 pp"
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "title": "Close the residual combined-stress shortfall (additional HQLA or larger TD Valas target)",
+      "owner": "CFO and Head of Treasury, decision at next meeting",
+      "area": "Liquidity",
+      "cost": [
+        {
+          "label": "Residual HQLA shortfall to the LCR minimum after the three actions",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/post_action_hqla_shortfall_to_100pct_idr_bn",
+          "value": 1823.1801280677319,
+          "display": "IDR 1,823 bn"
+        }
+      ],
+      "kpi_impact": [
+        {
+          "label": "Combined-stress LCR before actions",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/pre_action_lcr",
+          "value": 0.9102718705863204,
+          "display": "91.03%"
+        },
+        {
+          "label": "Combined-stress LCR after actions",
+          "ref": "liq:cfp_actions/D. Combined (B and C)/post_action_lcr",
+          "value": 0.9952759771551027,
+          "display": "99.53%"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "regulatory": {
+      "lcr_min": {
+        "value_dec": 1.0,
+        "citation": "POJK 42/POJK.03/2015 Pasal 2(4) (LCR minimum 100%), as amended by POJK 19/2024",
+        "sources_row": "R1"
+      },
+      "nsfr_min": {
+        "value_dec": 1.0,
+        "citation": "POJK 50/POJK.03/2017 Pasal 2(4) (NSFR minimum 100%), as amended by POJK 20/2024",
+        "sources_row": "R2"
+      },
+      "eve_outlier_pct_tier1": {
+        "value_dec": 0.15,
+        "citation": "SEOJK 12/SEOJK.03/2018 Bagian IV.2 (outlier test: max dEVE above 15% of Tier 1); BCBS SRP31.119",
+        "sources_row": "R3"
+      }
+    },
+    "illustrative_internal_limit": {
+      "ldr_max_amber_dec": 0.92,
+      "ldr_max_red_dec": 0.94,
+      "lcr_amber_below_dec": 1.1,
+      "nsfr_amber_below_dec": 1.05,
+      "eve_amber_above_pct_tier1_dec": 0.1,
+      "nii_loss_amber_above_pct_nii_dec": 0.025,
+      "nii_loss_red_above_pct_nii_dec": 0.05,
+      "ftp_margin_red_below_bps": 100.0,
+      "ftp_margin_amber_below_bps": 125.0
+    }
+  }
+}

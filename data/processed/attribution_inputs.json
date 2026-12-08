@@ -1,0 +1,21 @@
+{
+  "bank": "PT Bank Mandiri (Persero) Tbk",
+  "basis": "bank_only",
+  "months_in_period": 9,
+  "p0": {
+    "as_of": "2025-09-30",
+    "interest_income_idr_bn": 90836.418,
+    "interest_expense_idr_bn": 33208.903,
+    "net_interest_income_idr_bn": 57627.515,
+    "nim_dec": 0.045899999999999996,
+    "ldr_dec": 0.9255
+  },
+  "p1": {
+    "as_of": "2026-09-30",
+    "interest_income_idr_bn": 97270.028,
+    "interest_expense_idr_bn": 36070.277,
+    "net_interest_income_idr_bn": 61199.751,
+    "nim_dec": 0.0421,
+    "ldr_dec": 0.912
+  }
+}
